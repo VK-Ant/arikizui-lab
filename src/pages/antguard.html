@@ -1,0 +1,221 @@
+<div class="pg" id="pg-antguard" data-lib="AntGuard">
+<div class="ct">
+<img src="images/antguard.png" class="banner" alt="AntGuard">
+<h1 class="dt" style="color:var(--col-antguard)">AntGuard</h1>
+<div class="dtag" style="color:var(--col-antguard)">Guard. Detect. Protect.</div>
+<p class="ddesc">Pure system-level profiler for AI data privacy. Like <code>cProfile</code>, but for data movement. AntGuard wraps your code from the outside, never reads file contents, and tells you whether data left the system. No AI, no API keys, no cloud dependency. Works offline and air-gapped.</p>
+<div class="lib-links">
+      <a class="primary" href="https://github.com/VK-Ant/antguard" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> View on GitHub</a>
+      <a href="https://pypi.org/project/antguard/" target="_blank" rel="noopener noreferrer">PyPI</a>
+      <a href="https://github.com/VK-Ant/antguard/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a>
+      <a href="https://github.com/VK-Ant/antguard#contributing" target="_blank" rel="noopener noreferrer">Contribute</a>
+    </div>
+
+<h2 class="sh" id="ag-install">Installation</h2>
+<p class="pr">Core dependencies are just <code>watchdog</code> and <code>psutil</code>. Everything else is optional.</p>
+<div class="cb"><pre><code class="language-bash">pip install antguard
+
+pip install antguard[gpu]          # NVIDIA GPU monitoring (pynvml)
+pip install antguard[policy]       # YAML policy files (PyYAML)
+pip install antguard[llmevalkit]   # combined report bridge
+pip install antguard[all]          # everything</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="ag-quickstart">Quick Start</h2>
+<p class="pr">Wrap any code in a <code>Guard</code> context manager. AntGuard monitors everything that happens at the system level — file access, network connections, process creation — and produces a complete audit trail.</p>
+<div class="cb"><pre><code class="language-python">from antguard import Guard
+
+# Context manager — recommended pattern
+with Guard(watch=["./data/"]) as g:
+    # your code runs here, completely unchanged
+    agent.run("process confidential.pdf")
+
+# The one answer that matters
+print(g.did_data_leave())  # True or False
+
+# Save full reports
+g.save("./logs/")  # creates .log + .txt + .json</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+<div class="note"><strong>Key principle:</strong> AntGuard never reads file contents. It tracks data flow by fingerprinting files (SHA256 hashes) and correlating byte movement patterns between file reads and network sends.</div>
+
+<h2 class="sh" id="ag-monitors">Monitoring Layers</h2>
+<p class="pr">AntGuard monitors eight layers simultaneously. Each layer is independently configurable.</p>
+<table class="tb">
+<thead><tr><th>Layer</th><th>What It Monitors</th><th>How</th></tr></thead>
+<tbody>
+<tr><td><strong>File</strong></td><td>Every read, write, copy, move, delete operation</td><td>watchdog filesystem events + SHA256 fingerprinting</td></tr>
+<tr><td><strong>Network</strong></td><td>Every outbound connection, bytes sent, destination IPs</td><td>psutil network polling at configurable interval</td></tr>
+<tr><td><strong>Process</strong></td><td>Process creation, shell commands, suspicious binaries</td><td>psutil process tree monitoring</td></tr>
+<tr><td><strong>Correlation</strong></td><td>Match file bytes to outbound network data</td><td>Chunk hash matching + size correlation + temporal proximity</td></tr>
+<tr><td><strong>Runtime</strong></td><td>CPU usage, GPU usage, memory consumption, disk I/O</td><td>psutil + pynvml (optional)</td></tr>
+<tr><td><strong>Policy</strong></td><td>Enforce file/network/process rules</td><td>Declarative YAML or Python dict rules</td></tr>
+<tr><td><strong>Observer</strong></td><td>Detect calls to known service endpoints (OpenAI, AWS, etc.)</td><td>Network destination matching against known API patterns</td></tr>
+<tr><td><strong>Bridge</strong></td><td>Combined antguard + llmevalkit unified report</td><td>Optional integration module</td></tr>
+</tbody>
+</table>
+
+<h2 class="sh" id="ag-api">Full API</h2>
+<p class="pr">The <code>Guard</code> class is the single entry point. All monitoring layers are enabled via constructor parameters.</p>
+
+<h3 class="ssh">Constructor Parameters</h3>
+<table class="tb">
+<thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>watch</td><td>list[str]</td><td>Directories to monitor for file events</td></tr>
+<tr><td>detect_outbound</td><td>bool</td><td>Enable network monitoring (default: True)</td></tr>
+<tr><td>track_processes</td><td>bool</td><td>Enable process tree monitoring (default: True)</td></tr>
+<tr><td>correlate</td><td>bool</td><td>Enable byte-flow correlation between files and network (default: True)</td></tr>
+<tr><td>runtime</td><td>bool</td><td>Enable CPU/GPU/memory metrics (default: True)</td></tr>
+<tr><td>gpu</td><td>bool</td><td>Enable NVIDIA GPU monitoring via pynvml (default: False)</td></tr>
+<tr><td>policy</td><td>Policy</td><td>Security rules to enforce (optional)</td></tr>
+<tr><td>observe_endpoints</td><td>bool</td><td>Detect calls to known API endpoints (default: False)</td></tr>
+<tr><td>log_path</td><td>str</td><td>Directory for log output (optional)</td></tr>
+</tbody>
+</table>
+
+<h3 class="ssh">Query Methods</h3>
+<div class="cb"><pre><code class="language-python">guard = Guard(watch=["./data/"], gpu=True)
+guard.start()
+# ... your code ...
+guard.stop()
+
+# Core queries
+guard.did_data_leave()       # bool — the one answer that matters
+guard.file_events()          # list of all file events with metadata
+guard.net_events()           # list of all network events
+guard.proc_events()          # list of all process events
+guard.correlations()         # file-to-network byte-flow matches
+guard.matched_files()        # files whose bytes were found in outbound data
+
+# Analysis
+guard.risk_level()           # LOW / MEDIUM / HIGH / CRITICAL
+guard.anomalies()            # runtime anomalies detected
+guard.data_flow_map()        # full byte flow visualization data
+guard.runtime_metrics()      # CPU, GPU, memory summary
+guard.summary()              # one-line text summary
+
+# Reports
+guard.save("./logs/")        # writes .log + .txt + .json reports
+
+# Policy (if enabled)
+guard.policy_violations()    # list of rule violations
+guard.generate_baseline()    # auto-generate policy from observed behavior
+
+# Observer (if enabled)
+guard.endpoint_calls()       # detected calls to known API endpoints
+guard.file_to_endpoint()     # file read -> endpoint correlations
+guard.observer_summary()     # services, call counts, bytes</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="ag-policy">Policy Engine</h2>
+<p class="pr">Define rules for what is and isn't allowed during a monitored session. Policies have three modes: <strong>audit</strong> (log only), <strong>detect</strong> (log + flag violations), and <strong>enforce</strong> (log + flag + block).</p>
+<div class="cb"><pre><code class="language-python">from antguard import Guard, Policy
+
+policy = Policy({
+    "file": {
+        "allow_read": ["./data/*"],
+        "deny_read": ["~/.ssh/*", "~/.aws/*"],
+    },
+    "network": {
+        "allow": ["localhost"],
+        "deny_all_other": True,
+    },
+    "process": {
+        "deny_shell": True,
+    },
+    "mode": "detect",  # "audit" | "detect" | "enforce"
+})
+
+with Guard(watch=["./data/"], policy=policy) as g:
+    your_code()
+
+for v in g.policy_violations():
+    print(f"{v.category}: {v.rule} ({v.severity.value})")</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">YAML Policy Files</h3>
+<p class="pr">For production deployments, define policies in YAML files that can be version-controlled and reviewed by security teams.</p>
+<div class="cb"><pre><code class="language-python">policy = Policy.from_yaml("antguard-policy.yaml")</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Baseline Generation</h3>
+<p class="pr">Run your application under AntGuard in audit mode, then auto-generate a policy from the observed behavior. This creates a whitelist of normal file access, network destinations, and process patterns.</p>
+<div class="cb"><pre><code class="language-python">with Guard(watch=["./data/"]) as g:
+    normal_workflow()
+
+baseline_policy = g.generate_baseline()
+# Saves a YAML policy that allows everything observed during this run
+# Any future deviation from this baseline will be flagged</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="ag-bridge">Bridge: Combined Report with LLMEvalKit</h2>
+<p class="pr">The bridge module produces a unified audit report combining AntGuard's system-level analysis (did data leak?) with LLMEvalKit's output quality assessment (was the answer good?). This gives you a single document that covers both security and quality.</p>
+<div class="cb"><pre><code class="language-python">from antguard import Guard
+from antguard.bridge import UnifiedAudit
+
+with Guard(watch=["./data/"]) as g:
+    response = your_rag_pipeline("process this document")
+
+# With llmevalkit evaluation (optional)
+audit = UnifiedAudit(guard=g, evaluation={"faithfulness": 0.94, "hallucination": 0.02})
+audit.save("./reports/")
+# Produces: unified_audit_*.json with both system and quality data
+
+# Without llmevalkit (standalone)
+audit = UnifiedAudit(guard=g)
+audit.save("./reports/")</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="ag-report">Report Format</h2>
+<p class="pr">The text report (<code>antguard_report_*.txt</code>) provides a human-readable summary of everything that happened during the monitored session.</p>
+<div class="cb"><pre><code class="language-bash">antguard Profiler Report
+==================================================
+Session    : a1b2c3d4
+Platform   : Linux (6.5.0)
+Duration   : 12.3 seconds
+
+DATA LEFT SYSTEM: NO
+
+-- FILE EVENTS (2) --
+  [MODIFY  ] ./data/salary.pdf  240.0 KB  python(pid 4521)  LOW
+  [CREATE  ] ./output/summary.txt  1.0 KB  python(pid 4521)  LOW
+
+-- NETWORK EVENTS (0) --
+  None
+
+-- PROCESS EVENTS (3 total, 0 suspicious) --
+  All processes normal
+
+-- BYTE-FLOW CORRELATIONS (0) --
+  No file-to-network correlations detected
+
+-- RUNTIME METRICS (12 samples) --
+  CPU avg/peak    : 35.2% / 72.1%
+  Memory avg/peak : 8.2 GB / 8.5 GB
+  Process RSS     : 156.0 MB avg, 189.0 MB peak
+  GPU             : not detected
+
+==================================================
+OVERALL RISK: LOW
+==================================================</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="ag-platform">Cross-Platform Support</h2>
+<table class="tb">
+<thead><tr><th>Component</th><th>Windows</th><th>Linux</th><th>macOS</th></tr></thead>
+<tbody>
+<tr><td>File monitoring</td><td>ReadDirectoryChangesW</td><td>inotify</td><td>FSEvents</td></tr>
+<tr><td>Network monitoring</td><td>WMI</td><td>/proc/net</td><td>lsof</td></tr>
+<tr><td>Process monitoring</td><td>Windows API</td><td>/proc</td><td>sysctl</td></tr>
+<tr><td>GPU (NVIDIA)</td><td>pynvml</td><td>pynvml</td><td>N/A</td></tr>
+<tr><td>CPU/Memory</td><td>psutil</td><td>psutil</td><td>psutil</td></tr>
+</tbody>
+</table>
+
+<div class="image-container">
+    <h2 class="sh" id="sr-cli">Architecture</h2>
+    <img src="images/Arc/AntGuard.png" alt="Description">
+</div>
+
+<h2 class="sh" id="ag-perf">Performance</h2>
+<p class="pr"><strong>Memory footprint:</strong> Under 25 MB RAM regardless of session length. Events stream to disk, not held in memory.</p>
+<p class="pr"><strong>Core dependencies:</strong> <code>watchdog</code> + <code>psutil</code>. That's it.</p>
+<p class="pr"><strong>No AI, no models, no downloads.</strong> Every feature runs with plain Python. No network access required. Works in air-gapped environments.</p>
+</div>
+</div>
+
+
+<!-- ===== ANT STUDIO ===== -->
+

@@ -1,0 +1,208 @@
+<div class="pg" id="pg-adaptive" data-lib="Adaptive Intelligence">
+<div class="ct">
+<img src="images/adaptive_intelligence.png" class="banner" alt="Adaptive Intelligence">
+<h1 class="dt" style="color:var(--col-adaptive)">Adaptive Intelligence</h1>
+<div class="dtag" style="color:var(--col-adaptive)">Learn. Remember. Adapt.</div>
+<p class="ddesc">Self-improving retrieval framework that uses reinforcement learning to select the best retrieval strategy per query type. The system evaluates every response, uses the score as a reward signal, and improves with every query answered.</p>
+<div class="lib-links">
+      <a class="primary" href="https://github.com/VK-Ant/adaptive-intelligence" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> View on GitHub</a>
+      <a href="https://pypi.org/project/adaptive-intelligence/" target="_blank" rel="noopener noreferrer">PyPI</a>
+      <a href="https://github.com/VK-Ant/adaptive-intelligence/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a>
+      <a href="https://github.com/VK-Ant/adaptive-intelligence#contributing" target="_blank" rel="noopener noreferrer">Contribute</a>
+    </div>
+
+<h2 class="sh" id="ai-install">Installation</h2>
+<div class="cb"><pre><code class="language-bash">pip install adaptive-intelligence                # Zero deps, Ollama default
+pip install adaptive-intelligence[vector]         # + ChromaDB vector search
+pip install adaptive-intelligence[openai]         # + OpenAI-compatible APIs
+pip install adaptive-intelligence[huggingface]    # + Local HuggingFace models
+pip install adaptive-intelligence[all]            # Everything</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+pip install adaptive-intelligence[cache]          # + Redis cache backend
+
+<h2 class="sh" id="ai-how">How It Works</h2>
+<p class="pr">Every RAG system uses the same retrieval strategy for every query. A simple factual lookup gets the same vector search as a complex multi-document relationship chain. Adaptive Intelligence fixes this with a five-step pipeline:</p>
+<p class="pr"><strong>1. Understand</strong> — A trigger interpreter classifies each query by type, complexity, domain, and entities. No LLM call needed for this step.</p>
+<p class="pr"><strong>2. Decide</strong> — An RL policy (Thompson Sampling or PPO) selects the retrieval route, depth, graph activation, and which tools to call. Six routes are available: keyword only, vector only, hybrid, table first, graph first, and graph hybrid.</p>
+<p class="pr"><strong>3. Retrieve</strong> — Executes the chosen strategy via vector search, BM25, or page index with Reciprocal Rank Fusion. The knowledge graph activates conditionally based on a 5-signal gate.</p>
+<p class="pr"><strong>4. Generate</strong> — A cross-encoder re-ranks chunks. The context engineer assembles the full context window. The LLM generates the response.</p>
+<p class="pr"><strong>5. Learn</strong> — Six metrics evaluate the response quality. The composite score becomes an RL reward. The policy updates. The next query is better.</p>
+
+<h2 class="sh" id="ai-rl">RL-Based Retrieval Routing</h2>
+<p class="pr">The RL policy learns which retrieval strategy works best for each query type. After a 15-query warmup period, the learned policy takes over from heuristic defaults. You can also start with a pre-trained policy for common domains.</p>
+<div class="cb"><pre><code class="language-python">from adaptive_intelligence import AdaptiveAI
+
+# Thompson Sampling (default) — good for small-medium datasets
+engine = AdaptiveAI()
+
+# PPO — better for large, complex datasets
+engine = AdaptiveAI(rl_algorithm="ppo")
+
+# Pre-trained policy — skip warmup entirely
+engine = AdaptiveAI(pretrained_policy=True, domain="financial")
+
+# Export/import learned policies
+engine.export_policy("learned.json")
+engine.import_policy("learned.json")</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="ai-context">Context Engineering</h2>
+<p class="pr">Standard RAG stuffs retrieved chunks into a prompt. Context engineering optimizes the <strong>entire context window</strong> — system prompt, memory entries, conversation history, tool results, and retrieved chunks — with token budget allocation per component. This ensures the LLM sees the most relevant information within its context limit.</p>
+<div class="cb"><pre><code class="language-python">engine = AdaptiveAI(context_engineering=True)
+engine.ingest("./documents")
+response = engine.ask("What are the key risks?")
+# Context window is optimized: relevant memory + trimmed history + best chunks</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="ai-mcp">MCP & Tool Integration</h2>
+<p class="pr">Register external tools — MCP servers, REST APIs, or Python functions. The RL policy learns which tools to call per query type, optimizing both accuracy and cost (fewer unnecessary API calls).</p>
+<div class="cb"><pre><code class="language-python"># Register tools
+engine.add_tool("financial", server="http://localhost:8081")
+engine.add_tool("calculator", function=my_calc_function)
+engine.add_tool("search", api_endpoint="https://api.example.com/search")
+
+# Manage tools
+engine.list_tools()
+engine.remove_tool("search")
+
+# Serve YOUR retrieval as an MCP server
+engine.serve_mcp(port=8080)
+# Other systems can now connect to your adaptive retrieval as a tool</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="ai-agentic">Agentic Workflow</h2>
+<p class="pr">Agentic mode enables multi-round retrieval. The system retrieves, evaluates confidence, and if it's below threshold, refines the query and retrieves again. It can also call registered tools between rounds. Maximum 3 rounds by default.</p>
+<div class="cb"><pre><code class="language-python">response = engine.ask(
+    "Analyze supply chain risks and mitigation strategies",
+    mode="agentic"
+)
+# Round 1: retrieves supply chain risk mentions
+# Round 2: refines query for mitigation strategies specifically
+# Round 3: cross-references with tool results</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="ai-memory">Memory & Learning</h2>
+<p class="pr">Adaptive Intelligence maintains persistent memory across sessions. Routing patterns, user preferences, and facts persist to disk and reload automatically on the next run.</p>
+<div class="cb"><pre><code class="language-python"># Store and recall facts
+engine.remember("focus_area", "supply chain risk")
+engine.recall("focus_area")         # returns "supply chain risk"
+engine.search_memory("supply chain") # fuzzy search across all memories
+
+# Incremental learning — add documents anytime
+engine.ingest("./initial_docs")
+engine.ingest("./quarterly_update.pdf")  # RL, graph, memory continue</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Vectorless Mode</h3>
+<p class="pr">For environments without ChromaDB or any vector database, vectorless mode uses page-level BM25 search with zero dependencies. The RL routing, graph, and memory all work without embeddings.</p>
+<div class="cb"><pre><code class="language-python">engine = AdaptiveAI(vectorless=True)
+engine.ingest("./documents")
+response = engine.ask("What are the key terms?")
+# Uses BM25 keyword search, no embeddings needed</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Structured Output</h3>
+<div class="cb"><pre><code class="language-python">response = engine.ask("Extract metrics", output_format="json")
+response = engine.ask("List items", output_format="csv")
+response = engine.ask("Summarize", output_format="yaml")</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">User Feedback</h3>
+<p class="pr">Explicit feedback adjusts the RL reward signal. "Good" adds +0.2 reward to the policy that produced this answer. "Bad" adds -0.3 and triggers prompt evolution to avoid repeating the same mistake.</p>
+<div class="cb"><pre><code class="language-python">response = engine.ask("What are the risks?")
+engine.feedback(response.query_id, "good")   # reinforces this strategy
+engine.feedback(response.query_id, "bad")    # penalizes + evolves prompt</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="ai-harness">Harness Agent</h2>
+<p class="pr">The harness evaluates every pipeline decision, not just the final answer. It tells the RL exactly what worked and what was wasted — route selection, retrieval depth, graph activation, tool calls, agentic rounds. This makes RL learning 3x faster because the system gets specific per-decision feedback instead of one blurry answer score.</p>
+<div class="cb"><pre><code class="language-python">response = engine.ask("What is the risk?")
+print(response.harness_report.summary())
+# route: graph_hybrid (+0.21) — correct for relational query
+# depth: 5 (+0.10) — good chunk utilization
+# graph: on (-0.10) — activated but didn't help this time
+# Efficiency: 67%
+# Recommendation: skip graph for this query type next time</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="ssh">Loop Engineering</h2>
+<p class="pr">Optimizes the RL learning loop itself. Adaptive warmup per domain, per-domain exploration rates, reward shaping, and convergence detection. Domains with more queries get lower exploration (exploit learned policy). New domains get higher exploration (still learning).</p>
+<div class="cb"><pre><code class="language-python">print(engine._loop_engineer.get_stats())
+# Domains with 100+ queries: exploration rate 0.05 (exploiting)
+# New domain "legal": exploration rate 0.35 (still learning)
+# Converged domains: minimal exploration (policy stable)</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="ssh">LM Cache</h2>
+<p class="pr">Cache LLM responses to skip redundant calls. Exact matching for identical queries, semantic matching for similar ones. Plug in Redis or any external backend.</p>
+<div class="cb"><pre><code class="language-python"># Exact cache (default, zero deps)
+engine = AdaptiveAI(cache=True)
+
+# Semantic cache — similar queries return cached response
+engine = AdaptiveAI(cache=True, cache_mode="semantic", cache_threshold=0.92)
+
+# Both exact + semantic
+engine = AdaptiveAI(cache=True, cache_mode="both")
+
+# Redis backend
+from adaptive_intelligence.cache import RedisAdapter
+engine = AdaptiveAI(cache=True, cache_adapter=RedisAdapter(host="localhost"))
+
+# Custom adapter
+from adaptive_intelligence.cache import CacheAdapter
+class MyCache(CacheAdapter):
+    def get(self, key): ...
+    def set(self, key, value, ttl): ...
+    def delete(self, key): ...
+
+engine = AdaptiveAI(cache=True, cache_adapter=MyCache())
+
+# Check cache stats
+print(engine.cache_display())
+# LM Cache Status
+#   Mode:           both
+#   Entries:        42
+#   Cache hits:     18 (43.2%)
+#   Cache misses:   24</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+
+<h2 class="sh" id="ai-providers">LLM Providers</h2>
+<p class="pr">Adaptive Intelligence works with any LLM through an OpenAI-compatible API. Zero dependencies for basic usage with Ollama.</p>
+
+<h3 class="ssh">Free (no credit card)</h3>
+<div class="cb"><pre><code class="language-python"># Ollama — local, default
+engine = AdaptiveAI()
+
+# NVIDIA NIM
+engine = AdaptiveAI(api_key="nvapi-...",
+    base_url="https://integrate.api.nvidia.com/v1",
+    llm_model="meta/llama-3.1-70b-instruct")
+
+# Groq
+engine = AdaptiveAI(api_key="gsk_...",
+    base_url="https://api.groq.com/openai/v1",
+    llm_model="llama-3.3-70b-versatile")
+
+# Google Gemini
+engine = AdaptiveAI(api_key="...",
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+    llm_model="gemini-2.0-flash")
+
+# HuggingFace local
+engine = AdaptiveAI(llm_backend="huggingface",
+    llm_model="Qwen/Qwen2.5-1.5B-Instruct")
+
+# No LLM — retrieval only
+engine = AdaptiveAI(llm_backend="none")</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">API-key based</h3>
+<div class="cb"><pre><code class="language-python"># OpenAI
+engine = AdaptiveAI(api_key="sk-...", llm_model="gpt-4o")
+
+# Any OpenAI-compatible server (vLLM, text-generation-inference, etc.)
+engine = AdaptiveAI(base_url="http://localhost:8000/v1")</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<div class="image-container">
+    <h2 class="sh" id="sr-cli">Architecture</h2>
+    <img src="images/Arc/Adaptive Intelligence Architecture Diagram.png" alt="Description">
+</div>
+
+
+<h2 class="sh" id="ai-faq">Performance Notes</h2>
+<p class="pr"><strong>Warmup:</strong> Default 15 queries. During warmup, smart heuristic defaults are used while collecting RL statistics. Use <code>pretrained_policy=True</code> to skip warmup.</p>
+<p class="pr"><strong>Latency overhead:</strong> ~100-150ms per query (classification, RL decision, evaluation, policy update). The LLM call typically takes 500-3000ms, so overhead is 5-10% of total response time.</p>
+<p class="pr"><strong>Cost optimization:</strong> The RL learns optimal retrieval depth per query type. Simple factual queries get depth 2 (2 chunks). Complex queries get depth 8. Fewer chunks = fewer tokens = lower LLM cost.</p>
+<p class="pr"><strong>Memory footprint:</strong> BM25 index is in-memory. Works for hundreds of documents. For 50K+ documents, a disk-backed index is planned.</p>
+
+</div>
+</div>
+<!-- ===== LLMEVALKIT ===== -->

@@ -1,0 +1,373 @@
+<div class="pg" id="pg-arikizu" data-lib="Arikizu OS">
+
+<section class="hero-wn3" style="margin:-32px -24px 32px -24px;border-radius:16px">
+  <div class="hero-wn3-circles"></div>
+  <div class="hero-content">
+    <img src="images/arikizu_logo.png" alt="Arikizu OS" style="width:72px;height:72px;border-radius:14px;margin-bottom:16px;border:2px solid rgba(255,255,255,.3)">
+    <h1>Arikizu OS</h1>
+    <p>One Binary. One Device. No Cloud.<br>Private AI. Local First. Run anywhere. No internet required.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px">
+      <a href="https://github.com/VK-Ant/arikizu" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:#fff;border-radius:8px;color:#1d4ed8;font-size:14px;font-weight:600;text-decoration:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a>
+      <a href="https://github.com/VK-Ant/arikizu/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:rgba(255,255,255,.15);border-radius:8px;color:#fff;font-size:14px;font-weight:600;text-decoration:none">Apache 2.0</a>
+      <a href="https://github.com/VK-Ant/arikizu/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:rgba(255,255,255,.15);border-radius:8px;color:#fff;font-size:14px;font-weight:600;text-decoration:none">Contribute</a>
+    </div>
+  </div>
+</section>
+
+<div class="ct">
+<p class="ddesc" style="text-align:left">Edge-first, offline-first, responsible-AI operating system for a single device. A local LLM runtime for the full AI stack: vision, audio, documents, time-series, reasoning, memory, policy enforcement, and human-in-the-loop feedback. One Rust supervisor spawns ten Python workers that wrap the Ant Intelligence libraries. Everything runs from one binary on one device (Jetson Orin Nano, Raspberry Pi, or small x86_64 server) with a browser dashboard, append-only audit log, and no cloud account required.</p>
+
+<div class="note" style="margin-top:24px;padding:16px 20px;background:rgba(199,92,42,.08);border-left:3px solid var(--az);border-radius:8px">
+  <strong>Why "OS"?</strong> The Rust runtime does what init + syscall-dispatch + policy + syslog do for Linux, scoped to the AI layer. Arikizu is a systemd service on top of Raspberry Pi OS; Linux is not replaced. Target: a factory supervisor, nurse, ship engineer, or heritage conservator should install Arikizu with one command, connect cameras and mics, and start a pipeline from a web UI without touching Python.
+</div>
+
+<h2 class="sh" id="az-where">Where It Runs</h2>
+<p class="pr">Arikizu runs on the full edge device family. Reference device is the Jetson Orin Nano 8 GB.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Device</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Nvidia Jetson Orin Nano / AGX Orin</td><td>Best performance, GPU backend</td></tr>
+    <tr><td>Mac (Apple Silicon or Intel)</td><td>Dev-friendly, CoreML backend</td></tr>
+    <tr><td>Linux x86_64 (laptop, desktop, small server)</td><td>Great for prototyping</td></tr>
+    <tr><td>Raspberry Pi 4 (4 GB) or Pi 5</td><td>Entry-level, lowest-cost demo</td></tr>
+    <tr><td>Windows via WSL2</td><td>Dev only</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="sh" id="az-quick">Try It in 5 Minutes</h2>
+<p class="pr">Prerequisites: Rust 1.80+, uv 0.4+, and platform build tools. Run <code>scripts/check_prereqs.sh</code> to verify.</p>
+<div class="cb"><pre><code class="language-bash">git clone https://github.com/VK-Ant/arikizu
+cd arikizu
+scripts/check_prereqs.sh
+scripts/bootstrap.sh        # installs Python workers via uv sync
+make build                   # cargo build --release
+make run                     # starts supervisor + HTTP server on :7000</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<p class="pr" style="margin-top:20px">Open in your browser:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>URL</th><th>What</th></tr></thead>
+  <tbody>
+    <tr><td><code>http://127.0.0.1:7000/</code></td><td><strong>Operator dashboard</strong> -- greeting, 6 capability cards, recent activity, system status</td></tr>
+    <tr><td><code>http://127.0.0.1:7000/demo/</code></td><td><strong>Developer sandbox</strong> -- one page per capability for raw testing</td></tr>
+  </tbody>
+</table>
+</div>
+
+<img src="images/arikizu_dashboard.png" alt="Arikizu Operator Dashboard" style="width:100%;border-radius:10px;margin:20px 0;border:1px solid var(--border)">
+
+<p class="pr">In a second terminal, confirm every worker is answering:</p>
+<div class="cb"><pre><code class="language-bash">make smoke
+# Expected: 0 failing
+# WAIT means a library is scaffolded but not yet wired
+
+# If a demo is not working:
+make doctor
+# Prints PASS/FAIL per component with exact fix lines</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<p class="pr" style="margin-top:20px">Call a capability by hand:</p>
+<div class="cb"><pre><code class="language-bash">curl -X POST http://127.0.0.1:7000/api/v1/call/test/echo \
+  -H 'content-type: application/json' \
+  -d '{"payload":{"message":"hello"}}'
+# {"echo":"hello"}</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="az-onecmd">One-Command Install</h2>
+<p class="pr">Install everything — system libraries, Python workers, and all models — in a single command:</p>
+<div class="cb"><pre><code class="language-bash">scripts/install-everything.sh --llm-size 1.5b</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+<p class="pr" style="margin-top:16px">That runs three sub-steps:</p>
+<div style="font-size:14.5px;color:var(--t2);line-height:1.8">
+<p><strong style="color:var(--az)">1. System libraries</strong> via <code>apt install</code> (needs sudo once). Installs libgl1, libgles2, libegl1, libglvnd0, libglib2.0, libportaudio2, ffmpeg, libavcodec-extra — everything MediaPipe / OpenCV / ONNX / llama-cpp might ever ask for.</p>
+<p style="margin-top:12px"><strong style="color:var(--az)">2. Python workers</strong> via <code>uv sync</code>. Pins the workspace to Python 3.12 (MediaPipe has no 3.13+ wheels yet) and installs MediaPipe as a required dep. If your system Python is 3.14, <code>uv</code> manages its own 3.12 side-by-side.</p>
+<p style="margin-top:12px"><strong style="color:var(--az)">3. All models</strong>: YOLOv8 (vision), Silero VAD (audio), SmolLM2 (fallback LLM), MediaPipe tflite set (video perception), SegFormer int8 (scene parse), Qwen2.5-1.5B-Instruct (agent brain). About 1.5 GB total.</p>
+</div>
+<p class="pr" style="margin-top:16px">Add <code>--with-vlm</code> for the optional Qwen2.5-VL 3B for reference-image action search (~2.7 GB more). The summary at the end says "install completed cleanly" or lists the exact step that failed with the exact command to retry.</p>
+
+<h2 class="sh" id="az-zero">From Zero to Running</h2>
+<p class="pr">Six steps, in order. Each takes 1–10 minutes.</p>
+
+<h3 class="ssh">Step 1: Unzip and Enter</h3>
+<div class="cb"><pre><code class="language-bash">cd ~
+unzip -o arikizu-v2.0.3.zip
+cd ~/arikizu</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Step 2: Install Everything</h3>
+<div class="cb"><pre><code class="language-bash">scripts/install-everything.sh --llm-size 1.5b</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Step 3: Build the Rust Supervisor</h3>
+<div class="cb"><pre><code class="language-bash">make build   # 2-5 minutes first time, seconds on rebuilds</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Step 4: Start Arikizu</h3>
+<div class="cb"><pre><code class="language-bash">pkill -9 -f arikizu   # just in case
+make run               # keep this terminal open</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Step 5: Open the Browser</h3>
+<p class="pr">Open <code>http://127.0.0.1:7000/demo/</code>. The Diagnostics panel should show all five rows as <strong style="color:var(--az)">green READY</strong>: vision model, audio VAD, reasoning LLM, video stack, and agent runtime.</p>
+
+<h3 class="ssh">Step 6: Import Example Agents (optional)</h3>
+<div class="cb"><pre><code class="language-bash">for a in safety-inspector elder-care-companion document-reviewer sensor-triage retail-floor; do
+  curl -sS -X POST http://127.0.0.1:7000/api/v1/call/agent/import \
+    -H 'content-type: application/json' \
+    -d "{\"payload\":{\"file_path\":\"examples/agents/${a}.json\"}}"
+done</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+<p class="pr" style="margin-top:12px">Open <code>http://127.0.0.1:7000/demo/agent_studio.html</code> and chat with any of them.</p>
+
+<h2 class="sh" id="az-arch">Architecture</h2>
+<p class="pr">One Rust supervisor + ten Python workers behind one capability API. Four zones: Interaction (HTTP, dashboard, CLI, voice), Runtime (supervisor, router, worker lifecycle, policy), Intelligence (Ant Intelligence libraries as workers), and Trust (feedback manager, audit log, approval queue, golden set).</p>
+<img src="images/arikizu_arch.png" alt="Arikizu OS Architecture" style="width:100%;border-radius:10px;margin:20px 0;border:1px solid var(--border)">
+
+<h3 class="ssh">Architecture at a Glance</h3>
+<div class="arch-glance" style="text-align:left">
+  <img src="images/architecture_glance.svg" alt="Arikizu OS Architecture at a Glance">
+</div>
+
+<div class="table-wrap" style="margin-top:20px">
+<table>
+  <thead><tr><th>Rust Crate</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><code>ant-http</code></td><td>Axum REST + WebSocket + static file surface</td></tr>
+    <tr><td><code>ant-supervisor</code></td><td>Worker lifecycle, spawn, call, shutdown</td></tr>
+    <tr><td><code>ant-router</code></td><td>Capability registry loader and lookup</td></tr>
+    <tr><td><code>ant-ipc</code></td><td>Length-prefixed MessagePack over Unix sockets</td></tr>
+    <tr><td><code>ant-models</code></td><td>Model manifest, SHA-256 verification, backend selection</td></tr>
+    <tr><td><code>ant-devices</code></td><td>CPU / GPU / Jetson detection</td></tr>
+    <tr><td><code>ant-feedback</code></td><td>Rate, correct, approve, reject, annotate</td></tr>
+    <tr><td><code>ant-cli</code></td><td>The <code>arikizu</code> binary</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="table-wrap" style="margin-top:20px">
+<table>
+  <thead><tr><th>Python Worker</th><th>Wraps</th></tr></thead>
+  <tbody>
+    <tr><td><code>vision_worker</code></td><td>SightRAG + ONNX inference</td></tr>
+    <tr><td><code>audio_worker</code></td><td>Sonarwise + VAD + ASR</td></tr>
+    <tr><td><code>docs_worker</code></td><td>DocQWise</td></tr>
+    <tr><td><code>reasoning_worker</code></td><td>Local LLM via lightweight runtime</td></tr>
+    <tr><td><code>timeseries_worker</code></td><td>WavqWise + classical statistical models</td></tr>
+    <tr><td><code>memory_worker</code></td><td>Adaptive Intelligence</td></tr>
+    <tr><td><code>guard_worker</code></td><td>AntGuard (PII scan + redact)</td></tr>
+    <tr><td><code>eval_worker</code></td><td>LLMEvalKit (score + golden set)</td></tr>
+    <tr><td><code>video_worker</code></td><td>Multimodal action search (MediaPipe + SegFormer + VLM)</td></tr>
+    <tr><td><code>agent_worker</code></td><td>Custom agents + policy enforcement</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="sh" id="az-multimodal">Vision: Multimodal Action Search</h2>
+<p class="pr">Upload a clip or open your webcam. Give the system a text prompt, a reference image, or nothing at all. Get back a timestamped list of actions, who and what is in the scene, how fast they are moving, and the room they are in. Everything runs on your device.</p>
+
+<h3 class="ssh">Three Inputs, Same Pipeline</h3>
+<div style="font-size:14.5px;color:var(--t2);line-height:1.8">
+<p><strong style="color:var(--az)">No prompt.</strong> Default rule-based recognition over 12 actions (walking, running, sitting, standing, waving, kicking, jumping, hands-up, arms-crossed, bending, falling, pointing).</p>
+<p style="margin-top:12px"><strong style="color:var(--az)">Text prompt.</strong> "A person waving at the camera." The VLM scores every sampled frame against the prompt.</p>
+<p style="margin-top:12px"><strong style="color:var(--az)">Reference image.</strong> Drop a screenshot of the action you want to find. The VLM describes it, then searches the target video.</p>
+</div>
+
+<p class="pr" style="margin-top:16px"><strong>Backbone:</strong> MediaPipe LiteRT (object detection, pose landmarks, segmentation, face privacy), SegFormer-B0 int8 for scene parsing, dense optical flow for motion, multi-object tracking with trails. All on CPU with XNNPACK, GPU delegate on Jetson. Qwen2.5-VL 3B Q4_K_M on top for open-vocabulary action search when the VLM is available.</p>
+
+<p class="pr"><strong>Device-aware model selection.</strong> On page load, the demo calls <code>video.device_report</code> and shows which model preset is recommended for your hardware. On a Pi 4 you see the rule-based path only. On a Jetson Orin Nano or newer, the VLM is enabled.</p>
+
+<div class="cb"><pre><code class="language-bash"># Install vision stack
+cd workers && uv add mediapipe --package video-worker
+cd .. && scripts/download-video-models.sh
+
+# Optional: VLM for open-vocabulary action search (~2.7 GB)
+cd workers && uv add llama-cpp-python --package video-worker
+cd .. && scripts/download-video-models.sh --with-vlm
+
+# Restart and open
+pkill -f arikizu && make run
+# Open http://127.0.0.1:7000/demo/video_studio.html</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="az-agents">Custom Agents &amp; MCP</h2>
+<p class="pr">Two ways to build on top of Arikizu's capabilities, both governed by the same policy and audit layer.</p>
+
+<h3 class="ssh">Agents</h3>
+<p class="pr">Create your own chatbots inside Arikizu. Give each agent a name, a system prompt, and a policy (which capabilities it may call directly, which require human approval, which are refused). The agent runs in <code>agent_worker</code>, talks via the local reasoning worker, emits tool calls, and the dispatcher enforces the policy before any call reaches another worker.</p>
+<div class="cb"><pre><code class="language-bash"># Import example agents
+for a in safety-inspector elder-care-companion document-reviewer sensor-triage retail-floor; do
+  curl -X POST http://127.0.0.1:7000/api/v1/call/agent/import \
+    -H 'content-type: application/json' \
+    -d "{\"payload\": {\"file_path\": \"examples/agents/${a}.json\"}}"
+done
+# Open http://127.0.0.1:7000/demo/agent_studio.html</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">MCP Server</h3>
+<p class="pr">For agents that live <em>outside</em> Arikizu (any MCP-compatible AI agent client), Arikizu ships an MCP server at <code>mcp/arikizu_mcp_server.py</code>. It exposes a safe subset of capabilities as MCP tools. External agents call them like any other tool; the calls still land on the HTTP router and go through the global policy and audit.</p>
+<div class="cb"><pre><code class="language-bash">pip install mcp httpx
+export ARIKIZU_HTTP=http://127.0.0.1:7000
+python3 mcp/arikizu_mcp_server.py</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+<p class="pr" style="margin-top:12px"><strong>Responsible AI by architecture.</strong> Policy + audit + approval are not bolted on. The system is designed so that governance is a thin, local, auditable ring around a runtime whose data never leaves the device.</p>
+
+<h2 class="sh" id="az-custom">Custom Capabilities</h2>
+<p class="pr">Add your own capability with two files, no scaffolding. The built-in demos all go through the same path your custom code uses — same HTTP API, same policy enforcement, same audit log.</p>
+
+<h3 class="ssh">File 1 — Python Handler</h3>
+<div class="cb"><pre><code class="language-python"># custom/my_math.py
+from arikizu_worker import Worker
+worker = Worker.current()
+
+@worker.handler("my.add")
+def add(a: float, b: float) -> dict:
+    return {"result": a + b}</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">File 2 — Registry Entry</h3>
+<div class="cb"><pre><code class="language-toml"># capabilities/my_math.toml
+[my_add]
+name = "my.add"
+worker = "custom"
+input = { a = "number", b = "number" }
+output = "object"
+timeout_ms = 5000</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<p class="pr" style="margin-top:16px"><strong>Save the file — that's it.</strong> The custom worker watches <code>custom/</code> and hot-reloads in ~1 second. No restart. Your capability is live at <code>POST /api/v1/call/my/add</code>. It's visible to the HTTP API, to agents, to YAML pipelines, and to external MCP clients.</p>
+
+<h2 class="sh" id="az-custdemo">Custom Demo Pages</h2>
+<p class="pr">No framework lock-in. Pick HTML, Streamlit, Gradio, React, anything — Arikizu's HTTP API is the only contract.</p>
+<div style="font-size:14.5px;color:var(--t2);line-height:1.8">
+<p><strong style="color:var(--az)">HTML — ships in the box.</strong> Drop a file in <code>demo/web/user/</code>, add it to <code>manifest.json</code>, reload. It auto-appears on the Demos page.</p>
+<p style="margin-top:12px"><strong style="color:var(--az)">Any Python UI framework.</strong> Streamlit, Gradio, Dash, Panel, Flask, FastAPI. Each capability call is one <code>requests.post</code>.</p>
+<p style="margin-top:12px"><strong style="color:var(--az)">YAML pipeline — no code at all.</strong> Chain existing capabilities in a <code>.yaml</code> file.</p>
+</div>
+<div class="cb" style="margin-top:16px"><pre><code class="language-bash"># Create a custom HTML demo
+cp demo/web/user/hello.html demo/web/user/my_demo.html
+# Edit my_demo.html, add an entry to demo/web/user/manifest.json
+# Open http://127.0.0.1:7000/demo/ -> your demo card is there</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="az-demos">Demo Views</h2>
+<p class="pr">Every view is a plain HTML file served by the Rust server. No build step, no npm, no bundler.</p>
+
+<div style="margin:20px 0 24px;border-radius:12px;overflow:hidden;border:1px solid var(--border)">
+  <div style="position:relative;padding-bottom:56.25%;height:0">
+    <iframe src="https://www.youtube.com/embed/FElB_ZOO0uI" title="Arikizu OS Walkthrough" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%"></iframe>
+  </div>
+</div>
+
+<img src="images/arikizu_sandbox.png" alt="Arikizu Developer Sandbox" style="width:100%;border-radius:10px;margin:20px 0;border:1px solid var(--border)">
+<div class="table-wrap">
+<table>
+  <thead><tr><th>View</th><th>What It Shows</th></tr></thead>
+  <tbody>
+    <tr><td><code>/</code></td><td>Operator dashboard: greeting, 6 capability cards, recent activity</td></tr>
+    <tr><td><code>/demo/</code></td><td>Developer hub: one card per capability, direct links + diagnostics panel</td></tr>
+    <tr><td><code>/demo/video_studio.html</code></td><td>Webcam detection + pose + action labels (multimodal vision)</td></tr>
+    <tr><td><code>/demo/agent_studio.html</code></td><td>Chat with custom agents (import, create, test)</td></tr>
+    <tr><td><code>/demo/vision_live.html</code></td><td>Live annotated frames with FPS counter and detection list</td></tr>
+    <tr><td><code>/demo/vision_search.html</code></td><td>Audit-log search for past detections</td></tr>
+    <tr><td><code>/demo/audio_view.html</code></td><td>Waveform draw + VAD segments + transcript</td></tr>
+    <tr><td><code>/demo/docs_view.html</code></td><td>Schema editor + extracted fields + docs.search</td></tr>
+    <tr><td><code>/demo/timeseries_view.html</code></td><td>Line chart + forecast + anomaly markers</td></tr>
+    <tr><td><code>/demo/reasoning_chat.html</code></td><td>Chat with the local LLM worker</td></tr>
+    <tr><td><code>/demo/memory_view.html</code></td><td>Session memory: update / recall / reward</td></tr>
+    <tr><td><code>/demo/guard_view.html</code></td><td>PII scan + redacted preview (side by side)</td></tr>
+    <tr><td><code>/demo/eval_view.html</code></td><td>Predicted vs expected + score cards</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="sh" id="az-models">Default Models</h2>
+<p class="pr"><code>yolov8n.onnx</code> (12 MB) and <code>silero_vad.onnx</code> (2.3 MB) ship pre-installed. Vision and audio demos work the moment you run <code>make run</code>.</p>
+<div class="cb"><pre><code class="language-bash"># Download the local LLM for reasoning:
+scripts/download-default-models.sh --tier minimum
+# adds smollm2-360m-instruct-q4_k_m.gguf (258 MB)</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<div class="table-wrap" style="margin-top:20px">
+<table>
+  <thead><tr><th>Tier</th><th>Adds</th><th>Size</th></tr></thead>
+  <tbody>
+    <tr><td><code>minimum</code></td><td>SmolLM2 360M GGUF</td><td>258 MB</td></tr>
+    <tr><td><code>standard</code></td><td>Whisper tiny.en encoder, MiniLM-L6-v2, Qwen 2.5 0.5B</td><td>~500 MB</td></tr>
+    <tr><td><code>full</code></td><td>Table Transformer, YOLOv8s, Whisper small.en encoder</td><td>~900 MB</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p class="pr" style="margin-top:16px">Backends are auto-selected per device: <code>onnxruntime-gpu</code> for Jetson/CUDA, CoreML for Mac, CPU for Pi. <code>scripts/install-runtime.sh</code> detects your device and installs the matching runtime.</p>
+
+<h2 class="sh" id="az-install">Install Tiers</h2>
+
+<h3 class="ssh">Tier 1: Developer Binary (laptop)</h3>
+<div class="cb"><pre><code class="language-bash">curl -fsSL https://arikizu.sh/install.sh | sh
+# Lands in ~/.arikizu/bin/arikizu. No root, no service.</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Tier 2: System Package (existing Pi/server/Jetson)</h3>
+<div class="cb"><pre><code class="language-bash">echo "deb https://apt.arikizu.sh stable main" | sudo tee /etc/apt/sources.list.d/arikizu.list
+curl -fsSL https://apt.arikizu.sh/arikizu.gpg | sudo gpg --dearmor \
+  -o /etc/apt/trusted.gpg.d/arikizu.gpg
+sudo apt update && sudo apt install arikizu</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Tier 3: Flash to a Pi</h3>
+<div class="cb"><pre><code class="language-bash"># Download arikizu-pi-vX.Y.Z.img.xz from GitHub Releases
+# Flash with Raspberry Pi Imager, boot, open http://arikizu.local</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Build from Source (recommended today)</h3>
+<div class="cb"><pre><code class="language-bash">git clone https://github.com/VK-Ant/arikizu
+cd arikizu
+scripts/check_prereqs.sh
+scripts/bootstrap.sh
+make build && make run</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="az-trouble">Troubleshooting</h2>
+<p class="pr">Run the honest self-test; the output tells you exactly what to fix:</p>
+<div class="cb"><pre><code class="language-bash"># System-level checks
+make doctor
+# Prints PASS/FAIL per component with the exact fix line
+
+# Video self-test (if vision is not working)
+curl -sS -X POST http://127.0.0.1:7000/api/v1/call/video/selftest \
+  -H 'content-type: application/json' -d '{"payload":{}}' | python3 -m json.tool
+# The "fix" field in the response is the exact command to run</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">MediaPipe Not Working?</h3>
+<div class="cb"><pre><code class="language-bash">cd ~/arikizu/workers
+uv add mediapipe --package video-worker
+uv run --package video-worker python3 -c "import mediapipe; print(mediapipe.__version__)"
+cd .. && scripts/download-video-models.sh
+pkill -9 -f arikizu && make run</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Agents Give Generic Answers?</h3>
+<p class="pr">The default model is SmolLM2-360M (230 MB) — too small for structured tool calls. Download a properly-sized LLM:</p>
+<div class="cb"><pre><code class="language-bash">scripts/download-reasoning-llm.sh --size 1.5b   # Qwen2.5-1.5B ~0.9 GB
+pkill -9 -f arikizu && make run
+# Sizes: --size 0.5b (400 MB), 1.5b (recommended), 3b (2 GB), 7b (4.4 GB)</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Download Everything in One Go</h3>
+<div class="cb"><pre><code class="language-bash">scripts/download-all.sh --with-vlm --llm-size 1.5b
+# Runs all download steps and reports pass/fail per step</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="az-pi">Promote to Raspberry Pi</h2>
+<p class="pr">Only after <code>make test</code> and <code>make smoke</code> are green on your laptop:</p>
+<div class="cb"><pre><code class="language-bash"># On the Pi (Pi 4 or 5, Pi OS 64-bit)
+sudo apt install -y build-essential git curl pkg-config libssl-dev \
+  python3-picamera2 python3-opencv alsa-utils libportaudio2
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
+git clone https://github.com/VK-Ant/arikizu
+cd arikizu && scripts/bootstrap.sh
+make build && make run   # terminal 1
+make smoke               # terminal 2</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+<p class="pr" style="margin-top:12px">Dashboard from your laptop: <code>http://arikizu-dev.local:7000/</code> (or the Pi's IP from <code>hostname -I</code>).</p>
+
+<h2 class="sh" id="az-vision">Vision</h2>
+<p class="pr">Arikizu OS is not just an edge runtime. It is the foundation for a retrieval-first operating system and SDK designed to serve every industry with secure, offline-capable AI.</p>
+
+<h3 class="ssh">Where We Are Headed</h3>
+<div style="font-size:14.5px;color:var(--t2);line-height:1.8">
+<p><strong style="color:var(--az)">Industry-ready Retrieval OS.</strong> A single binary that brings retrieval, reasoning, and multimodal perception to any device. Healthcare, manufacturing, finance, defense, agriculture, logistics. One runtime, zero cloud dependency, full data sovereignty.</p>
+
+<p style="margin-top:16px"><strong style="color:var(--az)">SDK for builders.</strong> A developer SDK that lets teams plug custom models, custom workers, and custom governance policies into the Arikizu runtime. Build domain-specific AI applications on top of a battle-tested supervisor without reinventing the infrastructure.</p>
+
+<p style="margin-top:16px"><strong style="color:var(--az)">Security-first by design.</strong> Every pipeline runs through AntGuard's PII scanner and LLMEvalKit's quality gate before a single byte leaves the device. Governance policies, audit logs, and approval workflows ship as first-class primitives, not afterthoughts.</p>
+
+<p style="margin-top:16px"><strong style="color:var(--az)">From edge to fleet.</strong> Start on a Raspberry Pi, scale to a Jetson cluster, deploy across a factory floor. Arikizu OS manages device detection, model distribution, and worker orchestration so teams focus on the problem, not the plumbing.</p>
+</div>
+
+
+</div>
+</div>
+
+
+<!-- ===== ATLAS - GEO INTELLIGENCE PAGE ===== -->

@@ -1,0 +1,115 @@
+<div class="pg" id="pg-quickstart" data-lib="Quick Start">
+<div class="ct">
+<h1 class="dt">Quick Start</h1>
+<p class="ddesc">Every library in the ecosystem follows the same design: install from PyPI, import one class, and get to value in three lines. No configuration files, no boilerplate, no framework setup.</p>
+
+<h2 class="sh" id="qs-install">Install the Full Ecosystem</h2>
+<p class="pr">You can install all seven libraries in a single command. Each library is independently versioned on PyPI, so you can also pick only the ones you need.</p>
+<div class="cb"><pre><code class="language-bash">pip install sightrag sonarwise docqwise wavqwise adaptive-intelligence llmevalkit antguard</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="qs-individual">Install Individually</h2>
+<p class="pr">Each library has optional extras for heavier dependencies (ML models, GPU backends, specific integrations). The base install is always lightweight.</p>
+<div class="cb"><pre><code class="language-bash"># Vision - index images, video, cameras
+pip install sightrag
+pip install sightrag[all]          # OCR + Grounding DINO + Re-ID + Qdrant
+
+# Audio - index meetings, calls, audio streams
+pip install sonarwise
+pip install sonarwise[all]         # Whisper + CLAP + diarization + events
+
+# Documents - extract from PDF, DOCX, images
+pip install docqwise               # Core (regex extraction, no ML)
+
+# Time-Series - forecasting, anomaly, signals
+pip install wavqwise
+pip install wavqwise[all]          # ARIMA + XGBoost + Chronos + EEG + trading
+
+# Orchestration - self-improving RAG with RL
+pip install adaptive-intelligence
+pip install adaptive-intelligence[all]  # ChromaDB + OpenAI + HuggingFace
+
+# Evaluation - 78 metrics for LLM testing
+pip install llmevalkit
+pip install llmevalkit[all]        # spaCy + thefuzz
+
+# Security - system-level data privacy profiler
+pip install antguard
+pip install antguard[all]          # GPU + YAML policies + llmevalkit bridge</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="qs-examples">Three Lines Per Library</h2>
+<p class="pr">Each library exposes a single main class. Import it, point it at your data, and call one method. The libraries handle model loading, preprocessing, indexing, and inference internally.</p>
+
+<h3 class="ssh">SightRAG &mdash; Visual Search</h3>
+<p class="pr">Index a folder of images or a video file. Query with natural language or a reference image. SightRAG detects objects, embeds crops, and stores vectors for instant retrieval.</p>
+<div class="cb"><pre><code class="language-python">from sightrag import SightRAG
+
+rag = SightRAG()
+rag.index("./photos/")                    # detect + embed + store
+results = rag.query("find empty shelf")   # text-to-visual search
+rag.show(results)                         # display with bounding boxes</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Sonarwise &mdash; Audio Search</h3>
+<p class="pr">Index audio files with automatic transcription, speaker diarization, and sound event detection. Query by text, by speaker name, or by audio similarity.</p>
+<div class="cb"><pre><code class="language-python">from sonarwise import SonarWise
+
+sw = SonarWise(diarization=True, events=True)
+sw.index("meeting.wav")
+results = sw.query("budget discussion", top_k=5)
+for r in results:
+    print(f"[{r.speaker_name}] {r.transcript}")</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">DocQWise &mdash; Document Intelligence</h3>
+<p class="pr">Ingest any document format. Extract structured fields using templates (invoice, contract, resume) or custom schemas. The extraction pipeline supports RAG, direct LLM, vision, and regex modes.</p>
+<div class="cb"><pre><code class="language-python">from docqwise import Docqwise
+
+dq = Docqwise()
+dq.ingest("documents/")
+result = dq.extract_fields("invoice.pdf", template="invoice")
+print(result.to_json())</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">WavqWise &mdash; Time-Series Forecasting</h3>
+<p class="pr">Load any time-series data. Forecast with 33+ models by changing a single string parameter. The same API works for ARIMA, XGBoost, Chronos foundation models, and LLM-based forecasting.</p>
+<div class="cb"><pre><code class="language-python">from wavqwise import WavqPipeline
+
+pipeline = WavqPipeline()
+pipeline.load("sales.csv", target="revenue", time="date")
+forecast = pipeline.forecast(horizon=30, model="arima")
+forecast.plot()</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Adaptive Intelligence &mdash; Self-Improving RAG</h3>
+<p class="pr">Ingest documents and ask questions. Unlike static RAG, the system uses reinforcement learning to select the optimal retrieval strategy per query type. It evaluates every response and improves with each query answered.</p>
+<div class="cb"><pre><code class="language-python">from adaptive_intelligence import AdaptiveAI
+
+engine = AdaptiveAI()
+engine.ingest("./documents")
+response = engine.ask("What are the key risks?")
+# RL learns: this query type works best with graph_hybrid retrieval</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">LLMEvalKit &mdash; LLM Evaluation</h3>
+<p class="pr">Evaluate any LLM output with 78 metrics covering quality, hallucination, compliance, security, and AI content detection. Many metrics work offline with no API key required.</p>
+<div class="cb"><pre><code class="language-python">from llmevalkit import Evaluator
+
+evaluator = Evaluator(provider="none", preset="math")
+result = evaluator.evaluate(
+    question="What is Python?",
+    answer="Python is a language.",
+    context="Python is a programming language."
+)
+print(result.summary())</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">AntGuard &mdash; Data Privacy Profiling</h3>
+<p class="pr">Wrap any code in a context manager. AntGuard monitors file access, network connections, and process creation at the system level. It tells you whether data left the system, with a full audit trail. No AI, no API keys, no cloud dependency.</p>
+<div class="cb"><pre><code class="language-python">from antguard import Guard
+
+with Guard(watch=["./data/"]) as g:
+    agent.run("process confidential.pdf")
+
+print(g.did_data_leave())  # True or False
+g.save("./logs/")          # .log + .txt + .json reports</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="qs-next">What's Next</h2>
+<p class="pr">Each library has full documentation with detailed module explanations, parameter references, and advanced usage examples. Pick a library from the sidebar to dive deeper.</p>
+</div>
+</div>
+
+<!-- ===== SIGHTRAG ===== -->

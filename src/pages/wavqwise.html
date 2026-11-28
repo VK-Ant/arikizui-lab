@@ -1,0 +1,470 @@
+<div class="pg" id="pg-wavqwise" data-lib="WavqWise">
+<div class="ct">
+<img src="images/wavqwise.png" class="banner" alt="WavqWise">
+<h1 class="dt" style="color:var(--wq)">WavqWise</h1>
+<div class="dtag" style="color:var(--wq)">Sense. Forecast. Alert.</div>
+<p class="ddesc">Pluggable temporal intelligence. One import, any model. 37 forecasting models, 5 pipelines, real-time streaming, anomaly detection, EEG signal processing, trading indicators, weather forecasting, and dam water level monitoring. All behind a single API.</p>
+<div class="lib-links">
+  <a class="primary" href="https://github.com/VK-Ant/wavqwise" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> View on GitHub</a>
+  <a href="https://pypi.org/project/wavqwise/" target="_blank" rel="noopener noreferrer">PyPI</a>
+  <a href="https://github.com/VK-Ant/wavqwise/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0</a>
+  <a href="https://github.com/VK-Ant/wavqwise#contributing" target="_blank" rel="noopener noreferrer">Contribute</a>
+</div>
+
+<h2 class="sh" id="wq-diff">What Makes WavqWise Different</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Feature</th><th>Nixtla</th><th>Darts</th><th>Prophet</th><th style="color:var(--wq)">WavqWise</th></tr></thead>
+  <tbody>
+    <tr><td>Batch forecasting</td><td>Yes</td><td>Yes</td><td>Yes</td><td><strong style="color:var(--wq)">Yes</strong></td></tr>
+    <tr><td>Real-time streaming</td><td>No</td><td>No</td><td>No</td><td><strong style="color:var(--wq)">Yes</strong></td></tr>
+    <tr><td>Incremental update (no retrain)</td><td>No</td><td>No</td><td>No</td><td><strong style="color:var(--wq)">Yes</strong></td></tr>
+    <tr><td>Anomaly detection</td><td>No</td><td>No</td><td>No</td><td><strong style="color:var(--wq)">Yes</strong></td></tr>
+    <tr><td>EEG / Signal processing</td><td>No</td><td>No</td><td>No</td><td><strong style="color:var(--wq)">Yes</strong></td></tr>
+    <tr><td>Trading indicators</td><td>No</td><td>No</td><td>No</td><td><strong style="color:var(--wq)">Yes</strong></td></tr>
+    <tr><td>Weather (GraphCast / Aurora)</td><td>No</td><td>No</td><td>No</td><td><strong style="color:var(--wq)">Yes</strong></td></tr>
+    <tr><td>Dam / Water level monitoring</td><td>No</td><td>No</td><td>No</td><td><strong style="color:var(--wq)">Yes</strong></td></tr>
+    <tr><td>Auto feature engineering (12 groups)</td><td>No</td><td>No</td><td>No</td><td><strong style="color:var(--wq)">Yes</strong></td></tr>
+    <tr><td>Auto GPU / ONNX / TensorRT</td><td>No</td><td>No</td><td>No</td><td><strong style="color:var(--wq)">Yes</strong></td></tr>
+    <tr><td>Plugin any external model</td><td>No</td><td>No</td><td>No</td><td><strong style="color:var(--wq)">Yes</strong></td></tr>
+    <tr><td>CLI + PNG charts + CSV/JSON export</td><td>No</td><td>No</td><td>No</td><td><strong style="color:var(--wq)">Yes</strong></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="sh" id="wq-install">Installation</h2>
+<div class="cb"><pre><code class="language-bash">pip install wavqwise                    # Core: numpy, pandas, scipy, sklearn, matplotlib
+pip install wavqwise[traditional]       # + statsmodels, statsforecast (ARIMA, SARIMA, ETS, Theta)
+pip install wavqwise[ml]               # + XGBoost, LightGBM, CatBoost
+pip install wavqwise[neural]           # + PyTorch, NeuralProphet, N-BEATS, TFT
+pip install wavqwise[foundation]       # + transformers, Chronos, TimesFM, Moirai
+pip install wavqwise[signals]          # + MNE, PyWavelets (EEG, spectral analysis)
+pip install wavqwise[trading]          # + yfinance, ta (indicators, backtest)
+pip install wavqwise[database]         # + SQLAlchemy, psycopg2, pymongo, influxdb
+pip install wavqwise[onnx-gpu]         # + ONNX Runtime GPU, skl2onnx
+pip install wavqwise[tensorrt]         # + ONNX Runtime GPU, TensorRT
+pip install wavqwise[all]              # Everything</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-core">Core Workflow</h2>
+<p class="pr">WavqWise eliminates the boilerplate of time-series modeling. Without WavqWise, each model family requires its own import, preprocessing, and evaluation loop. With WavqWise, you change a single string parameter to switch between 37 models. The surrounding code never changes.</p>
+<div class="cb"><pre><code class="language-python">from wavqwise import WavqPipeline  # The ONLY import you need
+
+pipeline = WavqPipeline()
+pipeline.load("sales.csv", target="revenue", time="date")
+
+# Change the model string, everything else stays the same
+forecast = pipeline.forecast(horizon=30, model="arima")
+forecast = pipeline.forecast(horizon=30, model="xgboost")
+forecast = pipeline.forecast(horizon=30, model="chronos")
+forecast = pipeline.forecast(horizon=30, model="auto")  # auto-select best
+
+forecast.plot()          # built-in visualization
+forecast.summary()       # text summary with metrics
+forecast.to_dataframe()  # export</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Incremental Training</h3>
+<p class="pr">Most libraries require full retraining when new data arrives. WavqWise supports in-place incremental updates. The cost depends on the model type: statistical models append observations (very low cost), ML models warm-start (low cost), neural models fine-tune (medium cost), foundation models are zero-shot (no cost).</p>
+<div class="cb"><pre><code class="language-python">pipeline = WavqPipeline()
+pipeline.load(historical_data, target="sales", time="date")
+pipeline.forecast(horizon=30, model="arima")
+
+# New data arrives, update without retraining
+pipeline.update(new_week_data)
+forecast = pipeline.forecast(horizon=30)  # uses updated model</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h3 class="ssh">Auto Model Selection &amp; Ensemble</h3>
+<div class="cb"><pre><code class="language-python"># Auto-select: benchmarks MA, ARIMA, ETS, Holt-Winters, picks best by MAE
+forecast = pipeline.forecast(horizon=30, model="auto")
+
+# Ensemble: weights inversely proportional to holdout MAE
+forecast = pipeline.forecast(horizon=30, model=["arima", "ets", "xgboost"])
+
+# Compare models side by side
+pipeline.compare_models(["arima", "ets", "xgboost"], horizon=14)</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-models">37 Pluggable Models</h2>
+<p class="pr">All models implement <code>BaseForecaster</code> with three methods: <code>fit()</code>, <code>predict()</code>, <code>update()</code>. The registry resolves model strings to the correct backend class with lazy imports.</p>
+
+<h3 class="ssh">Traditional (11)</h3>
+<table class="tb">
+<thead><tr><th>Model</th><th>Key</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>Moving Average</td><td><code>moving_average</code>, <code>sma</code></td><td>Simple moving average, configurable window</td></tr>
+<tr><td>EMA</td><td><code>ema</code></td><td>Exponential moving average</td></tr>
+<tr><td>ARIMA</td><td><code>arima</code></td><td>AutoRegressive Integrated Moving Average</td></tr>
+<tr><td>AutoARIMA</td><td><code>auto_arima</code></td><td>Automatic order selection</td></tr>
+<tr><td>SARIMA</td><td><code>sarima</code></td><td>Seasonal ARIMA</td></tr>
+<tr><td>ETS</td><td><code>ets</code></td><td>Exponential Smoothing</td></tr>
+<tr><td>Holt-Winters</td><td><code>holtwinters</code></td><td>Triple exponential smoothing</td></tr>
+<tr><td>Theta</td><td><code>theta</code></td><td>Theta method</td></tr>
+<tr><td>Naive</td><td><code>naive</code></td><td>Last-value baseline</td></tr>
+<tr><td>Seasonal Naive</td><td><code>seasonal_naive</code></td><td>Repeats last seasonal cycle</td></tr>
+<tr><td>CES / Croston</td><td><code>ces</code>, <code>croston</code></td><td>Complex ES, intermittent demand</td></tr>
+</tbody>
+</table>
+
+<h3 class="ssh">Machine Learning (7)</h3>
+<table class="tb">
+<thead><tr><th>Model</th><th>Key</th><th>Backend</th></tr></thead>
+<tbody>
+<tr><td>XGBoost</td><td><code>xgboost</code></td><td>xgboost.XGBRegressor</td></tr>
+<tr><td>LightGBM</td><td><code>lightgbm</code></td><td>lightgbm.LGBMRegressor</td></tr>
+<tr><td>CatBoost</td><td><code>catboost</code></td><td>catboost.CatBoostRegressor</td></tr>
+<tr><td>Random Forest</td><td><code>random_forest</code></td><td>sklearn</td></tr>
+<tr><td>Ridge</td><td><code>ridge</code></td><td>sklearn Ridge</td></tr>
+<tr><td>Lasso</td><td><code>lasso</code></td><td>sklearn Lasso</td></tr>
+<tr><td>ElasticNet</td><td><code>elasticnet</code></td><td>sklearn EN</td></tr>
+</tbody>
+</table>
+
+<h3 class="ssh">Neural + Foundation (8)</h3>
+<table class="tb">
+<thead><tr><th>Model</th><th>Key</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>NeuralProphet</td><td><code>neuralprophet</code></td><td>neuralprophet.com</td></tr>
+<tr><td>N-BEATS</td><td><code>nbeats</code></td><td>PyTorch</td></tr>
+<tr><td>TFT</td><td><code>tft</code></td><td>PyTorch (Temporal Fusion Transformer)</td></tr>
+<tr><td>Chronos</td><td><code>chronos</code></td><td>amazon/chronos-t5</td></tr>
+<tr><td>TimesFM</td><td><code>timesfm</code></td><td>google/timesfm</td></tr>
+<tr><td>Lag-Llama</td><td><code>lagllama</code></td><td>time-series-foundation-models</td></tr>
+<tr><td>Moirai</td><td><code>moirai</code></td><td>salesforce/moirai</td></tr>
+<tr><td>HuggingFace</td><td><code>huggingface:id</code></td><td>Any HF time-series model</td></tr>
+</tbody>
+</table>
+
+<h3 class="ssh">Weather Foundation Models (5)</h3>
+<table class="tb">
+<thead><tr><th>Model</th><th>By</th></tr></thead>
+<tbody>
+<tr><td>GraphCast</td><td>Google DeepMind</td></tr>
+<tr><td>GenCast</td><td>Google DeepMind</td></tr>
+<tr><td>Aurora</td><td>Microsoft</td></tr>
+<tr><td>Pangu-Weather</td><td>Huawei</td></tr>
+<tr><td>FourCastNet</td><td>NVIDIA</td></tr>
+</tbody>
+</table>
+
+<h3 class="ssh">Cloud (3)</h3>
+<p class="pr">TimeGPT (Nixtla API), Ollama (local LLM), OpenAI (GPT-based). All via registry stubs with dynamic prefixes: <code>ollama:model_name</code>, <code>openai:model_name</code>.</p>
+
+<h2 class="sh" id="wq-stream">Real-Time Streaming Engine</h2>
+<p class="pr">The feature no other forecasting library has. Continuous data ingestion with live anomaly detection and automatic forecast updates. <strong>v0.1.7:</strong> snapshot-based anomaly scoring — the detector fits on a clean baseline snapshot <em>before</em> new data is appended, so spikes can never contaminate their own baseline. Cold-start guard prevents false alerts when the window is still small.</p>
+<div class="cb"><pre><code class="language-python">stream = pipeline.stream(
+    model="ema",
+    anomaly_method="zscore",
+    window_size=500,
+    forecast_horizon=30,
+    forecast_every=10,       # update forecast every 10 points
+    refit_every=100,         # refit model every 100 points
+    anomaly_threshold=3.0,
+    on_anomaly=lambda e: send_slack_alert(e),
+    on_forecast=lambda f: update_dashboard(f)
+)
+
+# Push data manually
+stream.push({"timestamp": "2025-01-01 10:00", "temperature": 72.3})
+
+# Or connect to a live CSV (polls for new rows)
+stream.connect_csv("live_sensor.csv", poll_interval=5)
+
+# Or connect any data source
+stream.connect_callback(my_generator_fn, interval=1)
+
+print(stream.summary())</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-anomaly">Anomaly Detection Pipeline</h2>
+<p class="pr">Five detection methods, each suited to different data characteristics. Results include severity levels: low, medium, high, critical.</p>
+<table class="tb">
+<thead><tr><th>Method</th><th>Approach</th><th>Best For</th></tr></thead>
+<tbody>
+<tr><td><code>zscore</code></td><td>Statistical Z-score thresholding</td><td>Gaussian data, known baselines</td></tr>
+<tr><td><code>iqr</code></td><td>Interquartile range fencing</td><td>Skewed data, robust to outliers</td></tr>
+<tr><td><code>isolation_forest</code></td><td>Tree-based isolation scoring</td><td>High-dimensional, no distribution assumed</td></tr>
+<tr><td><code>stl</code></td><td>STL seasonal decomposition residuals</td><td>Seasonal data with trend</td></tr>
+<tr><td><code>dbscan</code></td><td>Density-based clustering</td><td>Spatial outlier detection</td></tr>
+</tbody>
+</table>
+<div class="cb"><pre><code class="language-python">from wavqwise import AnomalyPipeline
+
+detector = AnomalyPipeline()
+detector.load("sensor_data.csv", target="temperature", time="timestamp")
+anomalies = detector.detect(method="zscore")
+anomalies.plot(show_severity=True)
+print(anomalies.summary())
+# Anomalies: 93/10000 (0.9%) | Method: zscore | HIGH: 12, MEDIUM: 31, LOW: 50</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-eeg">EEG &amp; Signal Processing</h2>
+<p class="pr">Multi-channel physiological signal processing built on MNE. Supports bandpass filtering (Butterworth 4th order), notch filtering (50/60 Hz), frequency band extraction, power spectral density (Welch method), event/spike detection, and spectrogram generation. Clinical applications: sleep staging, attention monitoring, BCI, seizure detection.</p>
+<div class="cb"><pre><code class="language-python">from wavqwise import SignalPipeline
+
+sig = SignalPipeline()
+sig.load("eeg.csv", channels=["Fp1", "Fp2", "C3", "C4"], sample_rate=256)
+sig.filter(low=1, high=50, notch=50)
+bands = sig.extract_bands(["delta", "theta", "alpha", "beta", "gamma"])
+bands.plot_bands()          # power spectral density per band
+events = sig.detect_events(threshold=3.0)</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-features">Auto Feature Engineering</h2>
+<p class="pr">12 feature groups, 80+ features generated automatically — zero manual work. Select specific groups or let the engine generate all.</p>
+<div class="cb"><pre><code class="language-python">from wavqwise.features import AutoFeatureEngineer
+
+fe = AutoFeatureEngineer()
+enriched = fe.generate(df, target="value", time_col="timestamp")
+print(fe.feature_report())
+# {'total_features': 85, 'groups_used': [...], 'feature_names': [...]}
+
+# Select specific groups
+fe = AutoFeatureEngineer(feature_groups=["lags", "rolling", "ewm", "cyclical"])
+enriched = fe.generate(df, target="value", time_col="timestamp")</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<div class="table-wrap" style="margin-top:20px">
+<table>
+  <thead><tr><th>Group</th><th>Features</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Lags</strong></td><td><code>lag_1</code> .. <code>lag_30</code></td><td>Shifted target values</td></tr>
+    <tr><td><strong>Rolling</strong></td><td>mean, std, min, max, median, skew, kurt &times; 4 windows</td><td>Sliding-window statistics</td></tr>
+    <tr><td><strong>EWM</strong></td><td>mean, std, var &times; 3 spans</td><td>Exponentially weighted moving stats</td></tr>
+    <tr><td><strong>Calendar</strong></td><td>hour, day_of_week, month, quarter, is_weekend &hellip;</td><td>Datetime decomposition (12 features)</td></tr>
+    <tr><td><strong>Cyclical</strong></td><td>sin/cos for hour, day, month, day-of-year</td><td>Periodic encoding (8 features)</td></tr>
+    <tr><td><strong>Fourier</strong></td><td><code>fourier_sin_1</code>..<code>_3</code>, <code>fourier_cos_1</code>..<code>_3</code></td><td>Seasonal harmonics</td></tr>
+    <tr><td><strong>Trend</strong></td><td>linear, quadratic, normalised</td><td>Deterministic trend</td></tr>
+    <tr><td><strong>Diff</strong></td><td>1st, 2nd order + seasonal (lag-7)</td><td>Differencing / stationarity</td></tr>
+    <tr><td><strong>Pct Change</strong></td><td>1, 7, 14-period</td><td>Percentage change</td></tr>
+    <tr><td><strong>Rate of Change</strong></td><td>ROC + momentum at 7, 14, 30</td><td>Momentum indicators</td></tr>
+    <tr><td><strong>Volatility</strong></td><td>rolling z-score, Bollinger bands, band width</td><td>Risk / dispersion</td></tr>
+    <tr><td><strong>Interaction</strong></td><td>mean ratio, crossover signal, std ratio, distance</td><td>Cross-scale dynamics</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="sh" id="wq-trading">Trading &amp; Financial Pipeline</h2>
+<p class="pr">Eight technical indicators across momentum, trend, and volatility categories. Each returns a modified DataFrame with new columns. Composable in any order.</p>
+<table class="tb">
+<thead><tr><th>Indicator</th><th>Category</th><th>Parameters</th></tr></thead>
+<tbody>
+<tr><td>RSI</td><td>Momentum</td><td>period=14</td></tr>
+<tr><td>Stochastic</td><td>Momentum</td><td>period=14 (%K, %D)</td></tr>
+<tr><td>MACD</td><td>Trend</td><td>12/26/9</td></tr>
+<tr><td>SMA</td><td>Trend</td><td>period=20</td></tr>
+<tr><td>EMA</td><td>Trend</td><td>period=20</td></tr>
+<tr><td>Bollinger Bands</td><td>Volatility</td><td>period=20, std=2</td></tr>
+<tr><td>ATR</td><td>Volatility</td><td>period=14</td></tr>
+<tr><td>VWAP</td><td>Volume</td><td>Volume-weighted average</td></tr>
+</tbody>
+</table>
+<div class="cb"><pre><code class="language-python">from wavqwise import WavqPipeline
+from wavqwise.trading.indicators.momentum import RSIIndicator
+from wavqwise.trading.indicators.trend import MACDIndicator
+from wavqwise.trading.indicators.volatility import BollingerBandsIndicator
+import yfinance as yf
+
+stock = yf.download("AAPL", period="2y", auto_adjust=True).reset_index()
+stock = RSIIndicator(14).compute(stock)
+stock = MACDIndicator().compute(stock)
+stock = BollingerBandsIndicator(20, 2).compute(stock)
+
+pipeline = WavqPipeline()
+pipeline.load(stock, target="Close", time="Date")
+forecast = pipeline.forecast(horizon=30, model="ema")</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-weather">Weather Forecasting Pipeline</h2>
+<p class="pr">Loads real weather data from Open-Meteo API (free, no API key, 20+ cities built-in). Supports temperature, precipitation, wind, humidity forecasting with any WavqWise model. Includes weather indicators: heat index, wind chill, dew point, thermal comfort index. Five open-source weather foundation models supported.</p>
+<div class="cb"><pre><code class="language-python">from wavqwise import WeatherPipeline
+
+weather = WeatherPipeline()
+weather.load_city("Chennai", days=365)
+forecast = weather.forecast(target="temperature_2m_mean", horizon=14, model="ema")
+forecast.plot()</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-dam">Dam Water Level Monitoring</h2>
+<p class="pr">49 real dams across 13 countries with regional filtering. Use cases: water level forecasting, flood early warning, rainfall-driven inflow prediction, real-time monitoring with anomaly alerts, multi-dam network visualization.</p>
+<table class="tb">
+<thead><tr><th>Country</th><th>Dams</th><th>States/Regions</th></tr></thead>
+<tbody>
+<tr><td>India</td><td>22</td><td>TN, Kerala, Karnataka, AP, Telangana, Maharashtra, HP, UK, Odisha, Gujarat</td></tr>
+<tr><td>USA</td><td>8</td><td>Nevada, Arizona, Washington, California, Montana, North Dakota, Idaho</td></tr>
+<tr><td>China</td><td>4</td><td>Hubei, Yunnan, Guangxi</td></tr>
+<tr><td>Brazil</td><td>3</td><td>Parana, Para</td></tr>
+<tr><td>Turkey</td><td>2</td><td>Sanliurfa, Mardin</td></tr>
+<tr><td>Australia</td><td>2</td><td>Tasmania, NSW</td></tr>
+<tr><td>Japan</td><td>2</td><td>Toyama, Kanagawa</td></tr>
+<tr><td>Egypt, Zimbabwe, Ghana, Ethiopia, Switzerland, Italy</td><td>1 each</td><td></td></tr>
+</tbody>
+</table>
+<div class="cb"><pre><code class="language-python">from wavqwise import DamDB
+
+DamDB.filter(country="India", state="Tamil Nadu")
+DamDB.search("cauvery")
+DamDB.list_countries()</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-plugin">Plugin System</h2>
+<p class="pr">Three ways to plug any external model into WavqWise. Your class needs <code>fit(data, target, time_col)</code> and <code>predict(horizon)</code>. That is it.</p>
+<div class="cb"><pre><code class="language-python"># Way 1: Register any class
+WavqPipeline.register("my_model", MyModelClass)
+pipeline.forecast(model="my_model")
+
+# Way 2: ModelAdapter wraps anything
+from wavqwise.core.adapter import ModelAdapter
+adapter = ModelAdapter.from_sklearn(GradientBoostingRegressor())
+pipeline.forecast(model=adapter)
+
+# Way 3: Library adapters (migration from Nixtla, Darts, Prophet)
+from wavqwise.adapters import NixtlaAdapter, DartsAdapter, ProphetAdapter
+pipeline.forecast(model=NixtlaAdapter("AutoARIMA"))</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-runtime">GPU &amp; Runtime Acceleration</h2>
+<p class="pr">Auto-detects best available hardware on startup. No user configuration needed.</p>
+<table class="tb">
+<thead><tr><th>Priority</th><th>Runtime</th><th>Condition</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>TensorRT</td><td>onnxruntime-gpu + tensorrt + NVIDIA GPU</td></tr>
+<tr><td>2</td><td>ONNX GPU</td><td>onnxruntime-gpu + CUDA/DirectML</td></tr>
+<tr><td>3</td><td>PyTorch CUDA</td><td>torch.cuda.is_available()</td></tr>
+<tr><td>4</td><td>PyTorch MPS</td><td>Apple Silicon Mac</td></tr>
+<tr><td>5</td><td>ONNX CPU</td><td>onnxruntime installed</td></tr>
+<tr><td>6</td><td>CPU</td><td>Always available (fallback)</td></tr>
+</tbody>
+</table>
+<div class="cb"><pre><code class="language-python">pipeline = WavqPipeline()               # auto-detect
+pipeline = WavqPipeline(device="cuda")   # force CUDA
+pipeline = WavqPipeline(device="tensorrt")  # force TensorRT
+print(pipeline.runtime_info())
+
+# ONNX export for production
+from wavqwise.runtime import ONNXExporter, ONNXPredictor
+ONNXExporter.export_sklearn(model, "model.onnx", n_features=13)
+ONNXExporter.optimize_for_tensorrt("model.onnx", fp16=True)
+predictor = ONNXPredictor("model.onnx")
+print(predictor.benchmark(input_array))</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-db">Database Connectors</h2>
+<table class="tb">
+<thead><tr><th>Database</th><th>Connection Format</th><th>Install</th></tr></thead>
+<tbody>
+<tr><td>SQLite</td><td><code>sqlite:///path/to/db</code></td><td>Built-in</td></tr>
+<tr><td>PostgreSQL</td><td><code>postgresql://user:pass@host/db</code></td><td><code>pip install wavqwise[database]</code></td></tr>
+<tr><td>MySQL</td><td><code>mysql://user:pass@host/db</code></td><td><code>pip install wavqwise[database]</code></td></tr>
+<tr><td>MongoDB</td><td><code>mongodb://host:27017/db</code></td><td><code>pip install wavqwise[database]</code></td></tr>
+<tr><td>TimescaleDB</td><td><code>timescaledb://user:pass@host/db</code></td><td><code>pip install wavqwise[database]</code></td></tr>
+<tr><td>InfluxDB</td><td><code>influxdb://host:8086/db</code></td><td><code>pip install wavqwise[database]</code></td></tr>
+</tbody>
+</table>
+
+<h2 class="sh" id="wq-eval">Evaluation &amp; A/B Testing</h2>
+<p class="pr">Built-in metrics: MAE, RMSE, MAPE, SMAPE, MASE, Coverage. <code>compare_models()</code> runs holdout evaluation ranked by MAE. <code>ABTest.compare()</code> performs paired t-test or Wilcoxon for statistical significance.</p>
+<div class="cb"><pre><code class="language-python">pipeline.compare_models(["arima", "ets", "xgboost"], horizon=14)
+
+from wavqwise.evaluation import ABTest
+ab = ABTest.compare(model_a_results, model_b_results)
+print(ab.winner, ab.p_value)</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-cli">CLI</h2>
+<div class="cb"><pre><code class="language-bash">wavqwise forecast --input data.csv --target sales --model arima --horizon 30
+wavqwise detect --input sensor.csv --target temperature --method zscore
+wavqwise models  # list all 37 available models</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-docker">Docker</h2>
+<p class="pr">Docker Compose stack: WavqWise + TimescaleDB + Grafana. Jupyter at :8888, Grafana at :3000.</p>
+<div class="cb"><pre><code class="language-bash">docker-compose -f docker/docker-compose.yml up -d</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-output">Output Formats</h2>
+<p class="pr">Four output modes with no HTML dependency required. PNG charts via matplotlib, CLI tables for the terminal, CSV/JSON export with source metadata, and optional HTML interactive maps via Folium.</p>
+<div class="cb"><pre><code class="language-python">from wavqwise.visualization.renderer import ResultRenderer, CLIPrinter, DataExporter
+
+# PNG charts (matplotlib)
+ResultRenderer.forecast_chart(history, forecast, target, time_col,
+    source="India-WRIS", save_path="forecast.png")
+ResultRenderer.dam_network_chart(dams, save_path="network.png")
+ResultRenderer.anomaly_chart(data, save_path="anomalies.png")
+ResultRenderer.comparison_chart(comparison, save_path="comparison.png")
+
+# CLI tables (terminal)
+CLIPrinter.table(["Dam", "Level", "Status"], rows)
+CLIPrinter.dam_status("Mettur Dam", level=92, capacity=120)
+CLIPrinter.forecast_summary(result)
+
+# CSV / JSON export with source metadata
+DataExporter.to_csv(data, "output.csv", source="india-wris.nrsc.gov.in")
+DataExporter.to_json(data, "output.json", source="USGS")
+
+# HTML interactive (optional, via folium)
+from wavqwise.visualization.map_viz import WeatherMap
+wmap = WeatherMap()
+wmap.add_dam_marker("Mettur Dam", 11.79, 77.80, water_level=92, capacity=120)
+wmap.save("dashboard.html")</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+<h2 class="sh" id="wq-sources">Real Data Sources</h2>
+<p class="pr">All free, no API key required. Seven built-in data sources for weather, water levels, EEG, and financial data.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Source</th><th>URL</th><th>Coverage</th></tr></thead>
+  <tbody>
+    <tr><td>Open-Meteo</td><td>api.open-meteo.com</td><td>Global weather, 80+ years history</td></tr>
+    <tr><td>India-WRIS</td><td>india-wris.nrsc.gov.in</td><td>5000+ Indian dams</td></tr>
+    <tr><td>CWC India</td><td>cwc.gov.in</td><td>91 major reservoirs</td></tr>
+    <tr><td>USGS</td><td>waterservices.usgs.gov</td><td>1.5M+ US water sites</td></tr>
+    <tr><td>Global Dam Watch</td><td>globaldamwatch.org</td><td>7000+ reservoirs worldwide</td></tr>
+    <tr><td>MNE (EEG)</td><td>mne.tools</td><td>Clinical EEG datasets</td></tr>
+    <tr><td>Yahoo Finance</td><td>via yfinance</td><td>Global stock data</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="sh" id="wq-demos">Demos &amp; Scripts</h2>
+<p class="pr">12 ready-to-run demo scripts covering every pipeline. Each script is self-contained and uses real or synthetic data.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Demo</th><th>What It Does</th><th>Run</th></tr></thead>
+  <tbody>
+    <tr><td>Forecasting</td><td>Sales forecast + model comparison + incremental</td><td><code>python demos/demo_forecasting.py</code></td></tr>
+    <tr><td>Anomaly Detection</td><td>Sensor anomaly (Z-Score + IQR + severity)</td><td><code>python demos/demo_anomaly_detection.py</code></td></tr>
+    <tr><td>EEG Real Data</td><td>MNE clinical EEG classification</td><td><code>python demos/demo_eeg_real_data.py</code></td></tr>
+    <tr><td>EEG Classification</td><td>3-class mental state classification</td><td><code>python demos/demo_eeg_classification.py</code></td></tr>
+    <tr><td>EEG Analysis</td><td>Band power extraction + event detection</td><td><code>python demos/demo_eeg_analysis.py</code></td></tr>
+    <tr><td>Trading Real Data</td><td>AAPL with RSI/MACD/Bollinger/Stochastic</td><td><code>python demos/demo_trading_real_data.py</code></td></tr>
+    <tr><td>Trading Forecast</td><td>Stock price forecast + signals</td><td><code>python demos/demo_trading_forecast.py</code></td></tr>
+    <tr><td>Weather Forecast</td><td>Temperature/rain/wind for any city</td><td><code>python demos/demo_weather_forecast.py</code></td></tr>
+    <tr><td>Dam Monitoring</td><td>Tamil Nadu dams, flood alerts, streaming</td><td><code>python demos/demo_dam_monitoring.py</code></td></tr>
+    <tr><td>Dam World</td><td>49 dams, 13 countries, PNG + CLI + CSV output</td><td><code>python demos/demo_dam_world.py</code></td></tr>
+    <tr><td>Real-Time Stream</td><td>Live sensor monitoring with anomaly alerts</td><td><code>python demos/demo_realtime_streaming.py</code></td></tr>
+    <tr><td>Feature Engineering</td><td>Auto feature generation (12 groups, 80+ features)</td><td><code>python demos/demo_feature_engineering.py</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="sh" id="wq-colab">Colab Notebooks</h2>
+<p class="pr">Six interactive notebooks — open in Google Colab with one click and run with real data.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Notebook</th><th>Data</th><th>Open</th></tr></thead>
+  <tbody>
+    <tr><td>Weather Forecast</td><td>Open-Meteo real weather</td><td><a href="https://colab.research.google.com/github/VK-Ant/wavqwise/blob/main/demos/notebooks/wavqwise_weather_forecast.ipynb" target="_blank" rel="noopener noreferrer" style="color:var(--wq)">Open in Colab &rarr;</a></td></tr>
+    <tr><td>Dam Monitoring</td><td>49 dams, 13 countries</td><td><a href="https://colab.research.google.com/github/VK-Ant/wavqwise/blob/main/demos/notebooks/wavqwise_dam_monitoring.ipynb" target="_blank" rel="noopener noreferrer" style="color:var(--wq)">Open in Colab &rarr;</a></td></tr>
+    <tr><td>EEG Real Data</td><td>MNE clinical EEG</td><td><a href="https://colab.research.google.com/github/VK-Ant/wavqwise/blob/main/demos/notebooks/wavqwise_eeg_real_data.ipynb" target="_blank" rel="noopener noreferrer" style="color:var(--wq)">Open in Colab &rarr;</a></td></tr>
+    <tr><td>EEG Classification</td><td>Mental state classification</td><td><a href="https://colab.research.google.com/github/VK-Ant/wavqwise/blob/main/demos/notebooks/wavqwise_eeg_classification.ipynb" target="_blank" rel="noopener noreferrer" style="color:var(--wq)">Open in Colab &rarr;</a></td></tr>
+    <tr><td>Trading Real Data</td><td>yfinance AAPL/TSLA/MSFT</td><td><a href="https://colab.research.google.com/github/VK-Ant/wavqwise/blob/main/demos/notebooks/wavqwise_trading_real_data.ipynb" target="_blank" rel="noopener noreferrer" style="color:var(--wq)">Open in Colab &rarr;</a></td></tr>
+    <tr><td>Trading Forecast</td><td>Stock analysis + indicators</td><td><a href="https://colab.research.google.com/github/VK-Ant/wavqwise/blob/main/demos/notebooks/wavqwise_trading_forecast.ipynb" target="_blank" rel="noopener noreferrer" style="color:var(--wq)">Open in Colab &rarr;</a></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="sh" id="wq-testing">Testing</h2>
+<p class="pr">94 tests across five categories. Run individually or all at once.</p>
+<div class="cb"><pre><code class="language-bash">make smoke        # 26 smoke tests (does it run?)
+make sanity       # 20 sanity tests (is output correct?)
+make ab           # 5 A/B comparison tests (which model wins?)
+make integration  # 7 integration tests (full pipeline flows)
+make streaming    # 31 streaming regression tests
+make test         # All 94 tests</code></pre><button class="cp" onclick="cc(this)">Copy</button></div>
+
+
+<div class="image-container">
+    <h2 class="sh" id="sr-cli">Architecture</h2>
+    <img src="images/Arc/WavqWise Technical Architecture Infographic.png" alt="Description">
+</div>
+
+</div>
+</div>
+<!-- ===== Adaptive Intelligence ===== -->
+
+

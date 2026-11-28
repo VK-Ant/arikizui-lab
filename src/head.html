@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Arikizui Lab</title>
+<meta name="description" content="Arikizui Lab - Building practical AI systems for the real world. Ant Intelligence Ecosystem, Arikizu OS, and Spatial Intelligence.">
+<link rel="icon" href="images/favicon.ico" type="image/x-icon">
+<link rel="icon" href="images/favicon-128.png" type="image/png" sizes="128x128">
+<link rel="icon" href="images/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/favicon-128.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arikizui Lab">
+<meta property="og:description" content="Building practical AI systems for the real world. Ant Intelligence Ecosystem, Arikizu OS, and Spatial Intelligence.">
+<meta property="og:url" content="https://vk-ant.github.io/arikizui-lab/">
+<meta property="og:image" content="https://vk-ant.github.io/arikizui-lab/images/og-preview.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Arikizui Lab">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arikizui Lab">
+<meta name="twitter:description" content="Building practical AI systems for the real world. Ant Intelligence, Arikizu OS, Spatial Intelligence.">
+<meta name="twitter:image" content="https://vk-ant.github.io/arikizui-lab/images/og-preview.png?v=2">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hljs-light">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hljs-dark" disabled>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home-active">
+
+<!-- ===== TOP NAVIGATION BAR ===== -->
+<header class="hdr">
+  <button class="ham" onclick="document.getElementById('sb').classList.toggle('open')" aria-label="Toggle Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+  </button>
+
+  <div class="hdr-left">
+    <a class="hdr-logo" onclick="go('landing')">
+      <img src="images/arikizui_lab_logo.png?v=2" alt="Arikizui Lab" style="border-radius:50%">
+      <span class="hdr-brand-title">Arikizui <span>Lab</span></span>
+    </a>
+    <ul class="hdr-nav">
+      <li><a href="#home" onclick="go('home')">Ant Intelligence</a></li>
+      <li class="hdr-dropdown">
+        <a href="#" onclick="event.preventDefault()">Explore <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="vertical-align:0;margin-left:2px"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="hdr-dd-menu"><div class="hdr-dd-inner">
+          <div class="dd-group-label">Edge AI & Studio</div>
+          <a onclick="go('arikizu')"><span class="dd-dot" style="background:var(--az)"></span>Arikizu OS</a>
+          <a onclick="go('antstudio')"><span class="dd-dot" style="background:var(--as)"></span>Ant Studio</a>
+          <div class="dd-group-label">Ant Intelligence Ecosystem</div>
+          <a onclick="go('home')"><span class="dd-dot" style="background:#2563eb"></span>Overview</a>
+          <a onclick="go('sightrag')"><span class="dd-dot" style="background:var(--sr)"></span>SightRAG</a>
+          <a onclick="go('sonarwise')"><span class="dd-dot" style="background:var(--so)"></span>Sonarwise</a>
+          <a onclick="go('docqwise')"><span class="dd-dot" style="background:var(--dq)"></span>DocQWise</a>
+          <a onclick="go('wavqwise')"><span class="dd-dot" style="background:var(--wq)"></span>WavqWise</a>
+          <a onclick="go('adaptive')"><span class="dd-dot" style="background:var(--ai)"></span>Adaptive Intelligence</a>
+          <a onclick="go('llmevalkit')"><span class="dd-dot" style="background:var(--ek)"></span>LLMEvalKit</a>
+          <a onclick="go('antguard')"><span class="dd-dot" style="background:var(--ag)"></span>AntGuard</a>
+          <div class="dd-group-label">Spatial Intelligence</div>
+          <a onclick="go('atlas')"><span class="dd-dot" style="background:var(--at)"></span>Atlas Geo Intelligence</a>
+          <a onclick="go('ahifa3d')"><span class="dd-dot" style="background:#8b5cf6"></span>AHIFA3D</a>
+          <a onclick="go('materialpbr')"><span class="dd-dot" style="background:#f59e0b"></span>Material PBR</a>
+          <div class="dd-group-label">Idea to PoC</div>
+          <a onclick="go('ideatopoc')"><span class="dd-dot" style="background:#06b6d4"></span>Idea to PoC</a>
+        </div></div>
+      </li>
+      <li class="hdr-dropdown">
+        <a href="#" onclick="event.preventDefault()">Research <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:0;margin-left:2px"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="hdr-dd-menu"><div class="hdr-dd-inner">
+          <a onclick="go('publications')"><span class="dd-dot" style="background:#6366f1"></span>Publications</a>
+          <a onclick="go('ideatopoc')"><span class="dd-dot" style="background:#06b6d4"></span>Idea to PoC</a>
+        </div></div>
+      </li>
+      <li><a href="#demos" onclick="go('demos')">Demos</a></li>
+      <li><a href="#about" onclick="go('about')">About</a></li>
+    </ul>
+  </div>
+
+  <div class="hdr-search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="si" placeholder="Search documentation..." oninput="search(this.value)" onfocus="search(this.value)" onblur="setTimeout(()=>document.getElementById('srb').classList.remove('show'),200)">
+    <div class="sr-box" id="srb"></div>
+  </div>
+
+  <div class="hdr-right">
+    <button class="icon-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode" id="themeBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="themeIcon"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+    <a href="https://github.com/VK-Ant" target="_blank" rel="noopener noreferrer" class="icon-btn" title="GitHub">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+    <a href="https://pypi.org/user/Venkat_VK/" target="_blank" rel="noopener noreferrer" class="newsletter-btn">PyPI Packages</a>
+  </div>
+</header>
+
+<!-- ===== SIDEBAR NAVIGATION ===== -->
+<nav class="sb" id="sb">
+  <div class="sb-sec">
+    <div class="sb-t">Ant Intelligence</div>
+    <a class="sb-l on" data-p="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Overview</a>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Edge AI &amp; Studio</div>
+    <a class="sb-l" data-p="arikizu" onclick="go('arikizu');tsub('sub-az')">
+      <span class="d" style="background:var(--az)"></span> Arikizu OS
+    </a>
+    <div class="sb-sub" id="sub-az">
+      <a class="sb-l" onclick="go('arikizu','az-where')">Where It Runs</a>
+      <a class="sb-l" onclick="go('arikizu','az-quick')">Quick Start</a>
+      <a class="sb-l" onclick="go('arikizu','az-onecmd')">One-Command Install</a>
+      <a class="sb-l" onclick="go('arikizu','az-zero')">Zero to Running</a>
+      <a class="sb-l" onclick="go('arikizu','az-arch')">Architecture</a>
+      <a class="sb-l" onclick="go('arikizu','az-multimodal')">Multimodal Vision</a>
+      <a class="sb-l" onclick="go('arikizu','az-agents')">Agents &amp; MCP</a>
+      <a class="sb-l" onclick="go('arikizu','az-custom')">Custom Capabilities</a>
+      <a class="sb-l" onclick="go('arikizu','az-demos')">Demo Views</a>
+      <a class="sb-l" onclick="go('arikizu','az-models')">Default Models</a>
+      <a class="sb-l" onclick="go('arikizu','az-install')">Install Tiers</a>
+      <a class="sb-l" onclick="go('arikizu','az-trouble')">Troubleshooting</a>
+      <a class="sb-l" onclick="go('arikizu','az-pi')">Promote to Pi</a>
+      <a class="sb-l" onclick="go('arikizu','az-vision')">Vision</a>
+    </div>
+    <a class="sb-l" data-p="antstudio" onclick="go('antstudio');tsub('sub-as')">
+      <span class="d" style="background:var(--as)"></span> Ant Studio
+    </a>
+    <div class="sb-sub" id="sub-as">
+      <a class="sb-l" onclick="go('antstudio','as-cli')">CLI Commands</a>
+      <a class="sb-l" onclick="go('antstudio','as-doc')">Document Intelligence</a>
+      <a class="sb-l" onclick="go('antstudio','as-ts')">Forecasting</a>
+      <a class="sb-l" onclick="go('antstudio','as-llm')">LLM Providers</a>
+      <a class="sb-l" onclick="go('antstudio','as-sdk')">Python SDK</a>
+      <a class="sb-l" onclick="go('antstudio','as-track')">Pipeline Tracking</a>
+      <a class="sb-l" onclick="go('antstudio','as-docker')">Docker</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Spatial Intelligence</div>
+    <a class="sb-l" data-p="atlas" onclick="go('atlas');tsub('sub-at')">
+      <span class="d" style="background:var(--at)"></span> Atlas
+    </a>
+    <div class="sb-sub" id="sub-at">
+      <a class="sb-l" onclick="go('atlas','at-principles')">Design Principles</a>
+      <a class="sb-l" onclick="go('atlas','at-arch')">Architecture</a>
+      <a class="sb-l" onclick="go('atlas','at-stack')">Tech Stack</a>
+      <a class="sb-l" onclick="go('atlas','at-features')">Seven Geo Tools</a>
+      <a class="sb-l" onclick="go('atlas','at-data')">Open Data Sources</a>
+      <a class="sb-l" onclick="go('atlas','at-voice')">Voice Pipeline</a>
+      <a class="sb-l" onclick="go('atlas','at-limits')">Limitations</a>
+      <a class="sb-l" onclick="go('atlas','at-demo')">Demo Playlist</a>
+    </div>
+    <a class="sb-l" data-p="ahifa3d" onclick="go('ahifa3d');tsub('sub-ah')">
+      <span class="d" style="background:#8b5cf6"></span> AHIFA3D
+    </a>
+    <div class="sb-sub" id="sub-ah">
+      <a class="sb-l" onclick="go('ahifa3d','ah-objective')">Objective</a>
+      <a class="sb-l" onclick="go('ahifa3d','ah-problem')">Problem & Solution</a>
+      <a class="sb-l" onclick="go('ahifa3d','ah-arch')">Architecture</a>
+      <a class="sb-l" onclick="go('ahifa3d','ah-setup')">Setup</a>
+      <a class="sb-l" onclick="go('ahifa3d','ah-future')">Future Work</a>
+    </div>
+    <a class="sb-l" data-p="materialpbr" onclick="go('materialpbr');tsub('sub-mp')">
+      <span class="d" style="background:#f59e0b"></span> Material PBR
+    </a>
+    <div class="sb-sub" id="sub-mp">
+      <a class="sb-l" onclick="go('materialpbr','mp-features')">Key Features</a>
+      <a class="sb-l" onclick="go('materialpbr','mp-properties')">Material Properties</a>
+      <a class="sb-l" onclick="go('materialpbr','mp-materials')">Supported Materials</a>
+      <a class="sb-l" onclick="go('materialpbr','mp-usage')">Usage</a>
+      <a class="sb-l" onclick="go('materialpbr','mp-future')">Future Work</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Perception &amp; Vision</div>
+    <a class="sb-l" data-p="sightrag" onclick="go('sightrag');tsub('sub-sr')"><span class="d" style="background:var(--sr)"></span> SightRAG</a>
+    <div class="sb-sub" id="sub-sr">
+      <a class="sb-l" onclick="go('sightrag','sr-install')">Installation</a>
+      <a class="sb-l" onclick="go('sightrag','sr-core')">Core API</a>
+      <a class="sb-l" onclick="go('sightrag','sr-ocr')">OCR Search</a>
+      <a class="sb-l" onclick="go('sightrag','sr-multimodal')">Multimodal</a>
+      <a class="sb-l" onclick="go('sightrag','sr-grounding')">Grounding DINO</a>
+      <a class="sb-l" onclick="go('sightrag','sr-reid')">Person Re-ID</a>
+      <a class="sb-l" onclick="go('sightrag','sr-plug')">Custom Models</a>
+      <a class="sb-l" onclick="go('sightrag','sr-backends')">Backends & Storage</a>
+      <a class="sb-l" onclick="go('sightrag','sr-cli')">CLI & REST API</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Audio Intelligence</div>
+    <a class="sb-l" data-p="sonarwise" onclick="go('sonarwise');tsub('sub-sw')"><span class="d" style="background:var(--so)"></span> Sonarwise</a>
+    <div class="sb-sub" id="sub-sw">
+      <a class="sb-l" onclick="go('sonarwise','sw-install')">Installation</a>
+      <a class="sb-l" onclick="go('sonarwise','sw-core')">Core API</a>
+      <a class="sb-l" onclick="go('sonarwise','sw-speaker')">Speaker Intelligence</a>
+      <a class="sb-l" onclick="go('sonarwise','sw-live')">Live Streaming</a>
+      <a class="sb-l" onclick="go('sonarwise','sw-events')">Event Detection</a>
+      <a class="sb-l" onclick="go('sonarwise','sw-plug')">Custom Components</a>
+      <a class="sb-l" onclick="go('sonarwise','sw-cli')">CLI & Export</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Document Intelligence</div>
+    <a class="sb-l" data-p="docqwise" onclick="go('docqwise');tsub('sub-dq')"><span class="d" style="background:var(--dq)"></span> DocQWise</a>
+    <div class="sb-sub" id="sub-dq">
+      <a class="sb-l" onclick="go('docqwise','dq-install')">Installation</a>
+      <a class="sb-l" onclick="go('docqwise','dq-extract')">Extraction Methods</a>
+      <a class="sb-l" onclick="go('docqwise','dq-llm')">LLM Backends</a>
+      <a class="sb-l" onclick="go('docqwise','dq-templates')">Templates & Schemas</a>
+      <a class="sb-l" onclick="go('docqwise','dq-rag')">RAG & GraphRAG</a>
+      <a class="sb-l" onclick="go('docqwise','dq-qa')">Structured Q&A</a>
+      <a class="sb-l" onclick="go('docqwise','dq-api')">Full API Reference</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Forecasting &amp; Signals</div>
+    <a class="sb-l" data-p="wavqwise" onclick="go('wavqwise');tsub('sub-wq')"><span class="d" style="background:var(--wq)"></span> WavqWise</a>
+    <div class="sb-sub" id="sub-wq">
+      <a class="sb-l" onclick="go('wavqwise','wq-models')">37 Models</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-stream')">Real-Time Streaming</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-anomaly')">Anomaly Detection</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-features')">Auto Features</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-eeg')">EEG &amp; Signals</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-trading')">Trading</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-weather')">Weather</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-dam')">Dam Monitoring</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-plugin')">Plugin System</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-output')">Output Formats</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-demos')">Demos &amp; Colab</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Orchestration</div>
+    <a class="sb-l" data-p="adaptive" onclick="go('adaptive');tsub('sub-ai')"><span class="d" style="background:var(--ai)"></span> Adaptive Intelligence</a>
+    <div class="sb-sub" id="sub-ai">
+      <a class="sb-l" onclick="go('adaptive','ai-install')">Installation</a>
+      <a class="sb-l" onclick="go('adaptive','ai-how')">How It Works</a>
+      <a class="sb-l" onclick="go('adaptive','ai-rl')">RL Routing</a>
+      <a class="sb-l" onclick="go('adaptive','ai-context')">Context Engineering</a>
+      <a class="sb-l" onclick="go('adaptive','ai-mcp')">MCP & Tools</a>
+      <a class="sb-l" onclick="go('adaptive','ai-agentic')">Agentic Workflow</a>
+      <a class="sb-l" onclick="go('adaptive','ai-memory')">Memory & Feedback</a>
+      <a class="sb-l" onclick="go('adaptive','ai-harness')">Harness & Loop</a>
+      <a class="sb-l" onclick="go('adaptive','ai-providers')">LLM Providers</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Evaluation</div>
+    <a class="sb-l" data-p="llmevalkit" onclick="go('llmevalkit');tsub('sub-ek')"><span class="d" style="background:var(--ek)"></span> LLMEvalKit</a>
+    <div class="sb-sub" id="sub-ek">
+      <a class="sb-l" onclick="go('llmevalkit','ek-install')">Installation</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-overview')">13 Modules Overview</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-qual')">Quality Metrics</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-comp')">Compliance (HIPAA/GDPR)</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-doceval')">Document Evaluation</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-sec')">Security & Injection</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-hall')">Hallucination (12 Types)</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-det')">AI Content Detection</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-gt')">Ground Truth Testing</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-pre')">All 28 Presets</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Guard &amp; Security</div>
+    <a class="sb-l" data-p="antguard" onclick="go('antguard');tsub('sub-ag')"><span class="d" style="background:var(--ag)"></span> AntGuard</a>
+    <div class="sb-sub" id="sub-ag">
+      <a class="sb-l" onclick="go('antguard','ag-install')">Installation</a>
+      <a class="sb-l" onclick="go('antguard','ag-monitors')">8 Monitoring Layers</a>
+      <a class="sb-l" onclick="go('antguard','ag-api')">Full API & Methods</a>
+      <a class="sb-l" onclick="go('antguard','ag-policy')">Policy Engine & YAML</a>
+      <a class="sb-l" onclick="go('antguard','ag-bridge')">LLMEvalKit Bridge</a>
+      <a class="sb-l" onclick="go('antguard','ag-platform')">Cross-Platform Specs</a>
+    </div>
+  </div>
+  <div class="sb-sec" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+    <div class="sb-t">About</div>
+    <a class="sb-l" data-p="publications" onclick="go('publications');tsub('sub-res')">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Research
+    </a>
+    <div class="sb-sub" id="sub-res">
+      <a class="sb-l" data-p="publications" onclick="go('publications')">Publications</a>
+      <a class="sb-l" data-p="ideatopoc" onclick="go('ideatopoc')">Idea to PoC</a>
+    </div>
+    <a class="sb-l" data-p="demos" onclick="go('demos')">
+      <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Demos
+    </a>
+    <a class="sb-l" data-p="about" onclick="go('about')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      About
+    </a>
+  </div>
+</nav>
+
+<!-- ===== MAIN CONTAINER ===== -->
+<main class="mn" id="mn">
+
+<!-- ===== ARIKIZUI LAB LANDING ===== -->
