@@ -34,6 +34,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home-active">
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<canvas class="ant-colony-canvas" id="ant-colony-canvas" aria-hidden="true"></canvas>
 
 <!-- ===== TOP NAVIGATION BAR ===== -->
 <header class="hdr">
@@ -42,6 +44,12 @@
   </button>
 
   <div class="hdr-left">
+    <button class="sb-toggle-btn" id="sbToggleBtn" onclick="toggleSidebar()" title="Hide / Extend Sidebar" aria-label="Toggle Sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <line x1="9" y1="3" x2="9" y2="21"/>
+      </svg>
+    </button>
     <a class="hdr-logo" onclick="go('landing')">
       <img src="images/arikizui_lab_logo.png?v=2" alt="Arikizui Lab" style="border-radius:50%">
       <span class="hdr-brand-title">Arikizui <span>Lab</span></span>
@@ -90,6 +98,17 @@
   </div>
 
   <div class="hdr-right">
+    <button class="icon-btn ant-toggle-btn active" onclick="toggleAnts()" title="Toggle Walking Ants" id="antToggleBtn" aria-label="Toggle Walking Ants">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="12" cy="6.2" rx="2.1" ry="2.4"/>
+        <ellipse cx="12" cy="11.4" rx="1.6" ry="2.2"/>
+        <ellipse cx="12" cy="17.2" rx="2.7" ry="3.6"/>
+        <path d="M10.6 4.2L8.4 2M13.4 4.2L15.6 2"/>
+        <path d="M10.4 10.2L6.5 8.2M13.6 10.2L17.5 8.2"/>
+        <path d="M10.3 12.2L6 13.5M13.7 12.2L18 13.5"/>
+        <path d="M10.2 15.2L6.4 18.8M13.8 15.2L17.6 18.8"/>
+      </svg>
+    </button>
     <button class="icon-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode" id="themeBtn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="themeIcon"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
     </button>
@@ -304,7 +323,9 @@
 <!-- ===== ARIKIZUI LAB LANDING ===== -->
 <div class="pg" id="pg-landing">
   <section class="hero-wn3">
-    <div class="hero-wn3-circles"></div>
+    <canvas class="hero-particles" aria-hidden="true"></canvas>
+    <div class="hero-wn3-circles"><span class="orb-dot orb-dot-1"></span><span class="orb-dot orb-dot-2"></span></div>
+    <div class="hero-wn3-circles-outer"></div>
     <div class="hero-content">
       <img src="images/arikizui_lab_logo.png?v=2" alt="Arikizui Lab" style="width:80px;height:80px;border-radius:50%;margin-bottom:20px;border:2px solid rgba(255,255,255,.4)">
       <h1>Arikizui Lab</h1>
@@ -327,7 +348,7 @@
       <div style="text-align: center; margin-bottom: 40px;">
 
           <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-              <span style="width: 9px; height: 9px; background: #22c55e; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #22c55e;"></span>
+              <span class="live-beacon" style="width: 9px; height: 9px; background: #22c55e; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #22c55e;"></span>
               <span style="font-size: 12px; font-weight: 600; color: #22c55e; letter-spacing: 1.5px;">
                   CURRENT FOCUS
               </span>
@@ -345,7 +366,7 @@
 
 
       <!-- Ant Intelligence Ecosystem -->
-      <div style="padding:24px;border:1px solid var(--border);border-radius:12px;cursor:pointer" onclick="go('home')">
+      <div class="showcase-card spotlight-card" style="--card-accent:#2563eb;padding:24px;border:1px solid var(--border);border-radius:14px;cursor:pointer" onclick="go('home')">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
           <img src="images/logo.png" alt="Ant Intelligence" style="width:44px;height:44px;border-radius:10px">
           <div>
@@ -358,7 +379,7 @@
       </div>
 
       <!-- Arikizu OS -->
-      <div style="padding:24px;border:1px solid rgba(199,92,42,.25);border-radius:12px;cursor:pointer" onclick="go('arikizu')">
+      <div class="showcase-card spotlight-card" style="--card-accent:var(--az);padding:24px;border:1px solid rgba(199,92,42,.25);border-radius:14px;cursor:pointer" onclick="go('arikizu')">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
           <img src="images/arikizu_logo.png" alt="Arikizu OS" style="width:44px;height:44px;border-radius:10px">
           <div>
@@ -371,7 +392,7 @@
       </div>
 
       <!-- Spatial Intelligence -->
-      <div style="padding:24px;border:1px solid rgba(230,126,34,.25);border-radius:12px;cursor:pointer" onclick="go('atlas')">
+      <div class="showcase-card spotlight-card" style="--card-accent:var(--at);padding:24px;border:1px solid rgba(230,126,34,.25);border-radius:14px;cursor:pointer" onclick="go('atlas')">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
           <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#4f46e5);display:flex;align-items:center;justify-content:center">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
@@ -389,11 +410,12 @@
 
   </div>
 </div>
-
 <!-- ===== HOME PAGE ===== -->
 <div class="pg on" id="pg-home">
   <section class="hero-wn3">
-    <div class="hero-wn3-circles"></div>
+    <canvas class="hero-particles" aria-hidden="true"></canvas>
+    <div class="hero-wn3-circles"><span class="orb-dot orb-dot-1"></span><span class="orb-dot orb-dot-2"></span></div>
+    <div class="hero-wn3-circles-outer"></div>
     <div class="hero-content">
       <h1>Ant Intelligence<br>Ecosystem</h1>
       <p>Build autonomous AI systems that see, hear, read, forecast, learn, evaluate, and protect. From open-source libraries to edge-ready OS.</p>
@@ -403,7 +425,7 @@
   <!-- GRID OVERVIEW -->
   <div class="lgrid-container">
     <!-- Arikizu OS - Edge AI Runtime (Top Position) -->
-    <div style="margin-bottom:36px;padding:32px;background:linear-gradient(135deg, rgba(199,92,42,.08), rgba(199,92,42,.02));border:1px solid rgba(199,92,42,.25);border-radius:14px;cursor:pointer" onclick="go('arikizu')">
+    <div class="showcase-card spotlight-card" style="--card-accent:var(--az);margin-bottom:36px;padding:32px;background:linear-gradient(135deg, rgba(199,92,42,.08), rgba(199,92,42,.02));border:1px solid rgba(199,92,42,.25);border-radius:14px;cursor:pointer" onclick="go('arikizu')">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
         <img src="images/arikizu_logo.png" style="width:52px;height:52px;border-radius:12px" alt="Arikizu OS">
         <div>
@@ -417,7 +439,7 @@
 
     <div class="lgrid-sec-title">Unified Studio</div>
     <div class="lgrid" style="grid-template-columns:1fr;margin-bottom:28px">
-      <div class="lc" onclick="go('antstudio')">
+      <div class="lc spotlight-card" style="--card-accent:var(--as)" onclick="go('antstudio')">
         <div class="lc-n" style="color:var(--as)">Ant Studio</div>
         <div class="lc-tag" style="color:var(--as)">Build &bull; Run &bull; Control</div>
         <div class="lc-d">CLI and Python SDK that unifies all seven libraries. One command, real results. Built-in quality scoring via LLMEvalKit and privacy auditing with AntGuard on every pipeline run.</div>
@@ -427,19 +449,19 @@
 
     <div class="lgrid-sec-title">Perception &amp; Cognition</div>
     <div class="lgrid">
-      <div class="lc" onclick="go('sightrag')">
+      <div class="lc spotlight-card" style="--card-accent:var(--sr)" onclick="go('sightrag')">
         <div class="lc-n" style="color:var(--sr)">SightRAG</div>
         <div class="lc-tag" style="color:var(--sr)">See &bull; Search &bull; Retrieve</div>
         <div class="lc-d">Visual RAG for images, video, and live cameras. OCR, Grounding DINO, Person Re-ID, and ONNX or TensorRT acceleration.</div>
         <div class="lc-b"><span>v0.4</span><span>Apache 2.0</span></div>
       </div>
-      <div class="lc" onclick="go('sonarwise')">
+      <div class="lc spotlight-card" style="--card-accent:var(--so)" onclick="go('sonarwise')">
         <div class="lc-n" style="color:var(--so)">Sonarwise</div>
         <div class="lc-tag" style="color:var(--so)">Hear &bull; Search &bull; Retrieve</div>
         <div class="lc-d">Audio perception engine. Transcription, speaker diarization, sound events, CLAP embeddings, and live streaming.</div>
         <div class="lc-b"><span>v0.2</span><span>Apache 2.0</span></div>
       </div>
-      <div class="lc" onclick="go('docqwise')">
+      <div class="lc spotlight-card" style="--card-accent:var(--dq)" onclick="go('docqwise')">
         <div class="lc-n" style="color:var(--dq)">DocQWise</div>
         <div class="lc-tag" style="color:var(--dq)">Read &bull; Extract &bull; Retrieve</div>
         <div class="lc-d">Document intelligence with RAG, GraphRAG, vision extraction, templates, and self-improving corrections.</div>
@@ -449,13 +471,13 @@
 
     <div class="lgrid-sec-title">Forecasting &amp; Adaptive Orchestration</div>
     <div class="lgrid">
-      <div class="lc" onclick="go('wavqwise')">
+      <div class="lc spotlight-card" style="--card-accent:var(--wq)" onclick="go('wavqwise')">
         <div class="lc-n" style="color:var(--wq)">WavqWise</div>
         <div class="lc-tag" style="color:var(--wq)">Sense &bull; Forecast &bull; Alert</div>
         <div class="lc-d">33+ temporal models from ARIMA to Chronos foundation models. Anomaly detection, EEG signals, and financial indicators.</div>
         <div class="lc-b"><span>v0.1</span><span>Apache 2.0</span></div>
       </div>
-      <div class="lc" onclick="go('adaptive')">
+      <div class="lc spotlight-card" style="--card-accent:var(--ai)" onclick="go('adaptive')">
         <div class="lc-n" style="color:var(--ai)">Adaptive Intelligence</div>
         <div class="lc-tag" style="color:var(--ai)">Learn &bull; Remember &bull; Adapt</div>
         <div class="lc-d">Self-improving RAG with RL routing, context engineering, MCP tools, and agentic multi-round retrieval.</div>
@@ -465,13 +487,13 @@
 
     <div class="lgrid-sec-title">Evaluation &amp; Runtime Security</div>
     <div class="lgrid">
-      <div class="lc" onclick="go('llmevalkit')">
+      <div class="lc spotlight-card" style="--card-accent:var(--ek)" onclick="go('llmevalkit')">
         <div class="lc-n" style="color:var(--ek)">LLMEvalKit</div>
         <div class="lc-tag" style="color:var(--ek)">Evaluate &bull; Score &bull; Improve</div>
         <div class="lc-d">79 metrics across 13 modules. Quality, hallucination, compliance, security, AI detection, and automated governance.</div>
         <div class="lc-b"><span>Stable</span><span>MIT</span></div>
       </div>
-      <div class="lc" onclick="go('antguard')">
+      <div class="lc spotlight-card" style="--card-accent:var(--ag)" onclick="go('antguard')">
         <div class="lc-n" style="color:var(--ag)">AntGuard</div>
         <div class="lc-tag" style="color:var(--ag)">Guard &bull; Detect &bull; Protect</div>
         <div class="lc-d">System-level data privacy profiler. Real-time file, network, and process monitoring. Fully air-gapped without cloud dependencies.</div>
@@ -498,7 +520,6 @@
 
   </div>
 </div>
-
 <!-- ===== QUICK START ===== -->
 
   <div class="pg" id="pg-quickstart" data-lib="Quick Start">
@@ -614,7 +635,6 @@ g.save("./logs/")          # .log + .txt + .json reports</code></pre><button cla
 <p class="pr">Each library has full documentation with detailed module explanations, parameter references, and advanced usage examples. Pick a library from the sidebar to dive deeper.</p>
 </div>
 </div>
-
 <!-- ===== SIGHTRAG ===== -->
 <div class="pg" id="pg-sightrag" data-lib="SightRAG">
 <div class="ct">
@@ -1244,7 +1264,6 @@ sw.export("meeting.wav", format="notes", output="meeting_notes.md") # Meeting no
 
 </div>
 </div>
-
 <!-- ===== DOCQWISE ===== -->
 <div class="pg" id="pg-docqwise" data-lib="DocQWise">
 <div class="ct">
@@ -1735,8 +1754,6 @@ allowing individual components to evolve independently.
 
 </div>
   </div>
-
-
 <!-- ===== WAVQWISE ===== -->
 <div class="pg" id="pg-wavqwise" data-lib="WavqWise">
 <div class="ct">
@@ -2801,7 +2818,6 @@ Evaluator(provider="none", preset="math")   # offline, no API</code></pre><butto
 
 </div>
 </div>
-
 <!-- ===== ANTGUARD ===== -->
 <div class="pg" id="pg-antguard" data-lib="AntGuard">
 <div class="ct">
@@ -3020,8 +3036,6 @@ OVERALL RISK: LOW
 <p class="pr"><strong>No AI, no models, no downloads.</strong> Every feature runs with plain Python. No network access required. Works in air-gapped environments.</p>
 </div>
 </div>
-
-
 <!-- ===== ANT STUDIO ===== -->
 
 <div class="pg" id="pg-antstudio" data-lib="Ant Studio">
@@ -3286,13 +3300,13 @@ docker-compose.yml     # Full stack: CLI + Ollama + Tracker UI</code></pre><butt
 </table>
 </div>
 </div>
-
-
 <!-- ===== ARIKIZU OS PAGE ===== -->
 <div class="pg" id="pg-arikizu" data-lib="Arikizu OS">
 
 <section class="hero-wn3" style="margin:-32px -24px 32px -24px;border-radius:16px">
-  <div class="hero-wn3-circles"></div>
+  <canvas class="hero-particles" aria-hidden="true"></canvas>
+    <div class="hero-wn3-circles"><span class="orb-dot orb-dot-1"></span><span class="orb-dot orb-dot-2"></span></div>
+    <div class="hero-wn3-circles-outer"></div>
   <div class="hero-content">
     <img src="images/arikizu_logo.png" alt="Arikizu OS" style="width:72px;height:72px;border-radius:14px;margin-bottom:16px;border:2px solid rgba(255,255,255,.3)">
     <h1>Arikizu OS</h1>
@@ -3659,8 +3673,6 @@ make smoke               # terminal 2</code></pre><button class="cp" onclick="cc
 
 </div>
 </div>
-
-
 <!-- ===== ATLAS - GEO INTELLIGENCE PAGE ===== -->
 <div class="pg" id="pg-atlas" data-lib="Atlas">
 <div class="ct">
@@ -3854,8 +3866,6 @@ Atlas - Geo Intelligence is currently under active development as part of Arikiz
 
 </div>
 </div>
-
-
 <!-- ===== AHIFA3D - Text-to-3D Reconstruction ===== -->
 <div class="pg" id="pg-ahifa3d" data-lib="AHIFA3D">
 <div class="ct">
@@ -4039,7 +4049,6 @@ TextTo3DReconstruction.ipynb</code></pre>
 
 </div>
 </div>
-
 <!-- ===== MATERIAL PBR - Interpretable Material Classification ===== -->
 <div class="pg" id="pg-materialpbr" data-lib="Material PBR">
 <div class="ct">
@@ -4242,7 +4251,6 @@ print(results)</code></pre>
 
 </div>
 </div>
-
 <!-- ===== PUBLICATIONS PAGE ===== -->
 <div class="pg" id="pg-publications" data-lib="Publications">
 <div class="ct">
@@ -4408,7 +4416,6 @@ print(results)</code></pre>
 
 </div>
 </div>
-
 <!-- ===== IDEA TO PoC PAGE ===== -->
 <div class="pg" id="pg-ideatopoc" data-lib="Idea to PoC">
 <div class="ct">
@@ -4664,7 +4671,6 @@ print(results)</code></pre>
 
 </div>
 </div>
-
 <!-- ===== DEMOS PAGE ===== -->
 <div class="pg" id="pg-demos" data-lib="Demos">
 <div class="ct">
@@ -4767,8 +4773,6 @@ print(results)</code></pre>
 
 </div>
 </div>
-
-
 <!-- ===== ABOUT PAGE ===== -->
 <div class="pg" id="pg-about" data-lib="About">
 <div class="ct">
@@ -4816,6 +4820,10 @@ print(results)</code></pre>
 </div>
 </div>
 
+
+<button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" title="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
 </main>
 
 <!-- ===== SITE FOOTER ===== -->

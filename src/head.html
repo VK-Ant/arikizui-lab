@@ -34,6 +34,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home-active">
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<canvas class="ant-colony-canvas" id="ant-colony-canvas" aria-hidden="true"></canvas>
 
 <!-- ===== TOP NAVIGATION BAR ===== -->
 <header class="hdr">
@@ -42,6 +44,12 @@
   </button>
 
   <div class="hdr-left">
+    <button class="sb-toggle-btn" id="sbToggleBtn" onclick="toggleSidebar()" title="Hide / Extend Sidebar" aria-label="Toggle Sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <line x1="9" y1="3" x2="9" y2="21"/>
+      </svg>
+    </button>
     <a class="hdr-logo" onclick="go('landing')">
       <img src="images/arikizui_lab_logo.png?v=2" alt="Arikizui Lab" style="border-radius:50%">
       <span class="hdr-brand-title">Arikizui <span>Lab</span></span>
@@ -90,6 +98,17 @@
   </div>
 
   <div class="hdr-right">
+    <button class="icon-btn ant-toggle-btn active" onclick="toggleAnts()" title="Toggle Walking Ants" id="antToggleBtn" aria-label="Toggle Walking Ants">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="12" cy="6.2" rx="2.1" ry="2.4"/>
+        <ellipse cx="12" cy="11.4" rx="1.6" ry="2.2"/>
+        <ellipse cx="12" cy="17.2" rx="2.7" ry="3.6"/>
+        <path d="M10.6 4.2L8.4 2M13.4 4.2L15.6 2"/>
+        <path d="M10.4 10.2L6.5 8.2M13.6 10.2L17.5 8.2"/>
+        <path d="M10.3 12.2L6 13.5M13.7 12.2L18 13.5"/>
+        <path d="M10.2 15.2L6.4 18.8M13.8 15.2L17.6 18.8"/>
+      </svg>
+    </button>
     <button class="icon-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode" id="themeBtn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="themeIcon"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
     </button>
@@ -301,4 +320,3 @@
 <!-- ===== MAIN CONTAINER ===== -->
 <main class="mn" id="mn">
 
-<!-- ===== ARIKIZUI LAB LANDING ===== -->
