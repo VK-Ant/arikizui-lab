@@ -1,3 +1,12 @@
+// Set to false when Arikizui Lab resumes active development to hide the Current Status banner everywhere
+const SHOW_CURRENT_STATUS = true;
+
+function applyStatusBannerVisibility() {
+  document.querySelectorAll('.current-status-banner').forEach(el => {
+    el.style.display = SHOW_CURRENT_STATUS ? '' : 'none';
+  });
+}
+
 let revealObserver = null;
 
 function initScrollReveals(container) {
@@ -272,6 +281,7 @@ window.addEventListener('hashchange', loadHash);
 window.addEventListener('scroll', updateScrollUI, { passive: true });
 
 document.addEventListener('DOMContentLoaded', () => {
+  applyStatusBannerVisibility();
   hljs.highlightAll();
   initHeroParticles();
   loadHash();
