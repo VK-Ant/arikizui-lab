@@ -1,5 +1,5 @@
 // Set to false when Arikizui Lab resumes active development to hide the Current Status banner everywhere
-const SHOW_CURRENT_STATUS = true;
+const SHOW_CURRENT_STATUS = false;
 
 function applyStatusBannerVisibility() {
   document.querySelectorAll('.current-status-banner').forEach(el => {
