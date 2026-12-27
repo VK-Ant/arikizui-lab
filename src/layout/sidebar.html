@@ -1,124 +1,3 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Arikizui Lab</title>
-<meta name="description" content="Arikizui Lab - Building practical AI systems for the real world. Ant Intelligence Ecosystem, Arikizu OS, and Spatial Intelligence.">
-<link rel="icon" href="images/favicon.ico" type="image/x-icon">
-<link rel="icon" href="images/favicon-128.png" type="image/png" sizes="128x128">
-<link rel="icon" href="images/favicon-64.png" type="image/png" sizes="64x64">
-<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="images/favicon-128.png">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Arikizui Lab">
-<meta property="og:description" content="Building practical AI systems for the real world. Ant Intelligence Ecosystem, Arikizu OS, and Spatial Intelligence.">
-<meta property="og:url" content="https://vk-ant.github.io/arikizui-lab/">
-<meta property="og:image" content="https://vk-ant.github.io/arikizui-lab/images/og-preview.png?v=2">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:site_name" content="Arikizui Lab">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Arikizui Lab">
-<meta name="twitter:description" content="Building practical AI systems for the real world. Ant Intelligence, Arikizu OS, Spatial Intelligence.">
-<meta name="twitter:image" content="https://vk-ant.github.io/arikizui-lab/images/og-preview.png?v=2">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hljs-light">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hljs-dark" disabled>
-<link rel="stylesheet" href="style.css">
-</head>
-<body class="home-active">
-<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-<canvas class="ant-colony-canvas" id="ant-colony-canvas" aria-hidden="true"></canvas>
-
-<!-- ===== TOP NAVIGATION BAR ===== -->
-<header class="hdr">
-  <button class="ham" onclick="document.getElementById('sb').classList.toggle('open')" aria-label="Toggle Menu">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-  </button>
-
-  <div class="hdr-left">
-    <button class="sb-toggle-btn" id="sbToggleBtn" onclick="toggleSidebar()" title="Hide / Extend Sidebar" aria-label="Toggle Sidebar">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="2"/>
-        <line x1="9" y1="3" x2="9" y2="21"/>
-      </svg>
-    </button>
-    <a class="hdr-logo" onclick="go('landing')">
-      <img src="images/arikizui_lab_logo.png?v=2" alt="Arikizui Lab" style="border-radius:50%">
-      <span class="hdr-brand-title">Arikizui <span>Lab</span></span>
-    </a>
-    <ul class="hdr-nav">
-      <li><a href="#home" onclick="go('home')">Ant Intelligence</a></li>
-      <li class="hdr-dropdown">
-        <a href="#" onclick="event.preventDefault()">Explore <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="vertical-align:0;margin-left:2px"><path d="M6 9l6 6 6-6"/></svg></a>
-        <div class="hdr-dd-menu"><div class="hdr-dd-inner">
-          <div class="dd-group-label">Edge AI & Studio</div>
-          <a onclick="go('arikizu')"><span class="dd-dot" style="background:var(--az)"></span>Arikizu OS</a>
-          <a onclick="go('antstudio')"><span class="dd-dot" style="background:var(--as)"></span>Ant Studio</a>
-          <div class="dd-group-label">Ant Intelligence Ecosystem</div>
-          <a onclick="go('home')"><span class="dd-dot" style="background:#2563eb"></span>Overview</a>
-          <a onclick="go('sightrag')"><span class="dd-dot" style="background:var(--sr)"></span>SightRAG</a>
-          <a onclick="go('sonarwise')"><span class="dd-dot" style="background:var(--so)"></span>Sonarwise</a>
-          <a onclick="go('docqwise')"><span class="dd-dot" style="background:var(--dq)"></span>DocQWise</a>
-          <a onclick="go('wavqwise')"><span class="dd-dot" style="background:var(--wq)"></span>WavqWise</a>
-          <a onclick="go('adaptive')"><span class="dd-dot" style="background:var(--ai)"></span>Adaptive Intelligence</a>
-          <a onclick="go('llmevalkit')"><span class="dd-dot" style="background:var(--ek)"></span>LLMEvalKit</a>
-          <a onclick="go('antguard')"><span class="dd-dot" style="background:var(--ag)"></span>AntGuard</a>
-          <div class="dd-group-label">Spatial Intelligence</div>
-          <a onclick="go('atlas')"><span class="dd-dot" style="background:var(--at)"></span>Atlas Geo Intelligence</a>
-          <a onclick="go('ahifa3d')"><span class="dd-dot" style="background:#8b5cf6"></span>AHIFA3D</a>
-          <a onclick="go('materialpbr')"><span class="dd-dot" style="background:#f59e0b"></span>Material PBR</a>
-          <div class="dd-group-label">Idea to PoC</div>
-          <a onclick="go('ideatopoc')"><span class="dd-dot" style="background:#06b6d4"></span>Idea to PoC</a>
-        </div></div>
-      </li>
-      <li class="hdr-dropdown">
-        <a href="#" onclick="event.preventDefault()">Research <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:0;margin-left:2px"><polyline points="6 9 12 15 18 9"/></svg></a>
-        <div class="hdr-dd-menu"><div class="hdr-dd-inner">
-          <a onclick="go('publications')"><span class="dd-dot" style="background:#6366f1"></span>Publications</a>
-          <a onclick="go('ideatopoc')"><span class="dd-dot" style="background:#06b6d4"></span>Idea to PoC</a>
-        </div></div>
-      </li>
-      <li><a href="#demos" onclick="go('demos')">Demos</a></li>
-      <li><a href="#about" onclick="go('about')">About</a></li>
-    </ul>
-  </div>
-
-  <div class="hdr-search">
-    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-    <input type="text" id="si" placeholder="Search documentation..." oninput="search(this.value)" onfocus="search(this.value)" onblur="setTimeout(()=>document.getElementById('srb').classList.remove('show'),200)">
-    <div class="sr-box" id="srb"></div>
-  </div>
-
-  <div class="hdr-right">
-    <button class="icon-btn ant-toggle-btn active" onclick="toggleAnts()" title="Toggle Walking Ants" id="antToggleBtn" aria-label="Toggle Walking Ants">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <ellipse cx="12" cy="6.2" rx="2.1" ry="2.4"/>
-        <ellipse cx="12" cy="11.4" rx="1.6" ry="2.2"/>
-        <ellipse cx="12" cy="17.2" rx="2.7" ry="3.6"/>
-        <path d="M10.6 4.2L8.4 2M13.4 4.2L15.6 2"/>
-        <path d="M10.4 10.2L6.5 8.2M13.6 10.2L17.5 8.2"/>
-        <path d="M10.3 12.2L6 13.5M13.7 12.2L18 13.5"/>
-        <path d="M10.2 15.2L6.4 18.8M13.8 15.2L17.6 18.8"/>
-      </svg>
-    </button>
-    <button class="icon-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode" id="themeBtn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="themeIcon"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-    </button>
-    <a href="https://github.com/VK-Ant" target="_blank" rel="noopener noreferrer" class="icon-btn" title="GitHub">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-    </a>
-    <a href="https://pypi.org/user/Venkat_VK/" target="_blank" rel="noopener noreferrer" class="newsletter-btn">PyPI Packages</a>
-  </div>
-</header>
-
 <!-- ===== SIDEBAR NAVIGATION ===== -->
 <nav class="sb" id="sb">
   <div class="sb-sec">
@@ -161,6 +40,7 @@
   </div>
   <div class="sb-sec">
     <div class="sb-t">Spatial Intelligence</div>
+    <a class="sb-l" data-p="spatial" onclick="go('spatial')"><span class="d" style="background:#0d9488"></span>Overview</a>
     <a class="sb-l" data-p="atlas" onclick="go('atlas');tsub('sub-at')">
       <span class="d" style="background:var(--at)"></span> Atlas
     </a>
@@ -184,6 +64,7 @@
       <a class="sb-l" onclick="go('ahifa3d','ah-setup')">Setup</a>
       <a class="sb-l" onclick="go('ahifa3d','ah-future')">Future Work</a>
     </div>
+    <a class="sb-l" data-p="wildfire" onclick="go('wildfire')"><span class="d" style="background:#ef4444"></span>Wildfire and Flood</a>
     <a class="sb-l" data-p="materialpbr" onclick="go('materialpbr');tsub('sub-mp')">
       <span class="d" style="background:#f59e0b"></span> Material PBR
     </a>
@@ -193,6 +74,14 @@
       <a class="sb-l" onclick="go('materialpbr','mp-materials')">Supported Materials</a>
       <a class="sb-l" onclick="go('materialpbr','mp-usage')">Usage</a>
       <a class="sb-l" onclick="go('materialpbr','mp-future')">Future Work</a>
+    </div>
+    <a class="sb-l" data-p="lidar" onclick="go('lidar');tsub('sub-ld')">
+      <span class="d" style="background:#06b6d4"></span> LiDAR Intelligence
+    </a>
+    <div class="sb-sub" id="sub-ld">
+      <a class="sb-l" onclick="go('lidar','ld-cap')">Capabilities</a>
+      <a class="sb-l" onclick="go('lidar','ld-images')">Images</a>
+      <a class="sb-l" onclick="go('lidar','ld-demos')">Videos</a>
     </div>
   </div>
   <div class="sb-sec">
@@ -310,13 +199,13 @@
       <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
       Demos
     </a>
+    <a class="sb-l" data-p="projects" onclick="go('projects')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Status
+    </a>
     <a class="sb-l" data-p="about" onclick="go('about')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
       About
     </a>
   </div>
 </nav>
-
-<!-- ===== MAIN CONTAINER ===== -->
-<main class="mn" id="mn">
-
