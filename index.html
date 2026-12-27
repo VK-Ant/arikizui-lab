@@ -75,7 +75,8 @@
             <a onclick="go('atlas')"><span class="dd-dot" style="background:#e67e22"></span>Atlas Geo Intelligence</a>
             <a onclick="go('wildfire')"><span class="dd-dot" style="background:#ef4444"></span>Wildfire and Flood</a>
             <a onclick="go('ahifa3d')"><span class="dd-dot" style="background:#8b5cf6"></span>AHIFA3D</a>
-            <a onclick="go('materialpbr')"><span class="dd-dot" style="background:#f59e0b"></span>Material PBR</a></div>
+            <a onclick="go('materialpbr')"><span class="dd-dot" style="background:#f59e0b"></span>Material PBR</a>
+            <a onclick="go('lidar')"><span class="dd-dot" style="background:#06b6d4"></span>LiDAR Intelligence</a></div>
         </div></div>
       </li>
       <li class="hdr-dropdown">
@@ -195,6 +196,14 @@
       <a class="sb-l" onclick="go('materialpbr','mp-materials')">Supported Materials</a>
       <a class="sb-l" onclick="go('materialpbr','mp-usage')">Usage</a>
       <a class="sb-l" onclick="go('materialpbr','mp-future')">Future Work</a>
+    </div>
+    <a class="sb-l" data-p="lidar" onclick="go('lidar');tsub('sub-ld')">
+      <span class="d" style="background:#06b6d4"></span> LiDAR Intelligence
+    </a>
+    <div class="sb-sub" id="sub-ld">
+      <a class="sb-l" onclick="go('lidar','ld-cap')">Capabilities</a>
+      <a class="sb-l" onclick="go('lidar','ld-images')">Images</a>
+      <a class="sb-l" onclick="go('lidar','ld-demos')">Videos</a>
     </div>
   </div>
   <div class="sb-sec">
@@ -459,6 +468,7 @@
 
   </div>
 </div>
+
 <!-- ===== QUICK START ===== -->
 
   <div class="pg" id="pg-quickstart" data-lib="Quick Start">
@@ -574,6 +584,7 @@ g.save("./logs/")          # .log + .txt + .json reports</code></pre><button cla
 <p class="pr">Each library has full documentation with detailed module explanations, parameter references, and advanced usage examples. Pick a library from the sidebar to dive deeper.</p>
 </div>
 </div>
+
 <!-- ===== SIGHTRAG ===== -->
 <div class="pg" id="pg-sightrag" data-lib="SightRAG">
 <div class="ct">
@@ -958,6 +969,7 @@ sightrag serve --port 8000</code></pre><button class="cp" onclick="cc(this)">Cop
 
 </div>
 </div>
+
 <!-- ===== SONARWISE ===== -->
 <div class="pg" id="pg-sonarwise" data-lib="Sonarwise">
 <div class="ct">
@@ -1203,6 +1215,7 @@ sw.export("meeting.wav", format="notes", output="meeting_notes.md") # Meeting no
 
 </div>
 </div>
+
 <!-- ===== DOCQWISE ===== -->
 <div class="pg" id="pg-docqwise" data-lib="DocQWise">
 <div class="ct">
@@ -1693,6 +1706,7 @@ allowing individual components to evolve independently.
 
 </div>
   </div>
+
 <!-- ===== WAVQWISE ===== -->
 <div class="pg" id="pg-wavqwise" data-lib="WavqWise">
 <div class="ct">
@@ -2161,6 +2175,7 @@ make test         # All 94 tests</code></pre><button class="cp" onclick="cc(this
 
 </div>
 </div>
+
 <!-- ===== Adaptive Intelligence ===== -->
 
 
@@ -2371,6 +2386,7 @@ engine = AdaptiveAI(base_url="http://localhost:8000/v1")</code></pre><button cla
 
 </div>
 </div>
+
 <!-- ===== LLMEVALKIT ===== -->
 <div class="pg" id="pg-llmevalkit" data-lib="LLMEvalKit">
 <div class="ct">
@@ -2757,6 +2773,7 @@ Evaluator(provider="none", preset="math")   # offline, no API</code></pre><butto
 
 </div>
 </div>
+
 <!-- ===== ANTGUARD ===== -->
 <div class="pg" id="pg-antguard" data-lib="AntGuard">
 <div class="ct">
@@ -2975,6 +2992,7 @@ OVERALL RISK: LOW
 <p class="pr"><strong>No AI, no models, no downloads.</strong> Every feature runs with plain Python. No network access required. Works in air-gapped environments.</p>
 </div>
 </div>
+
 <!-- ===== ANT STUDIO ===== -->
 
 <div class="pg" id="pg-antstudio" data-lib="Ant Studio">
@@ -3239,6 +3257,7 @@ docker-compose.yml     # Full stack: CLI + Ollama + Tracker UI</code></pre><butt
 </table>
 </div>
 </div>
+
 <!-- ===== ARIKIZU OS PAGE ===== -->
 <div class="pg" id="pg-arikizu" data-lib="Arikizu OS">
 
@@ -3612,6 +3631,7 @@ make smoke               # terminal 2</code></pre><button class="cp" onclick="cc
 
 </div>
 </div>
+
 <!-- ===== ATLAS - GEO INTELLIGENCE PAGE ===== -->
 <div class="pg" id="pg-atlas" data-lib="Atlas">
 <div class="ct">
@@ -3815,6 +3835,7 @@ make smoke               # terminal 2</code></pre><button class="cp" onclick="cc
 
 </div>
 </div>
+
 <!-- ===== AHIFA3D - Text-to-3D Reconstruction ===== -->
 <div class="pg" id="pg-ahifa3d" data-lib="AHIFA3D">
 <div class="ct">
@@ -3998,7 +4019,8 @@ TextTo3DReconstruction.ipynb</code></pre>
 
 </div>
 </div>
-<!-- ===== MATERIAL PBR - Interpretable Material Classification ===== -->
+
+<!-- ===== WILDFIRE AND FLOOD PREDICTION ===== -->
 <div class="pg" id="pg-wildfire" data-lib="Wildfire and Flood Prediction">
 <div class="ct">
   <div style="text-align:center;margin:48px 0 32px">
@@ -4010,6 +4032,7 @@ TextTo3DReconstruction.ipynb</code></pre>
 </div>
 </div>
 
+<!-- ===== MATERIAL PBR - Interpretable Material Classification ===== -->
 <div class="pg" id="pg-materialpbr" data-lib="Material PBR">
 <div class="ct">
 
@@ -4211,6 +4234,95 @@ print(results)</code></pre>
 
 </div>
 </div>
+
+<!-- ===== LIDAR INTELLIGENCE - Capabilities, Images & Videos ===== -->
+<div class="pg" id="pg-lidar" data-lib="LiDAR Intelligence">
+<div class="ct">
+
+  <!-- Hero -->
+  <div style="text-align:center;margin-bottom:40px">
+    <div style="display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#06b6d4,#0284c7);margin-bottom:16px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    </div>
+    <h1 class="dt" style="font-size:32px">LiDAR Intelligence</h1>
+    <p style="color:var(--t2);font-size:16px;margin:8px 0 0 0">Point cloud segmentation, prompt-based detection, measurement, and virtual walkthroughs.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px">
+      <span class="lc-b" style="margin:0"><span>.LAS / .LAZ / .PLY</span></span>
+      <span class="lc-b" style="margin:0"><span>Segmentation</span></span>
+      <span class="lc-b" style="margin:0"><span>Detection</span></span>
+      <span class="lc-b" style="margin:0"><span>Measurement</span></span>
+      <span class="lc-b" style="margin:0"><span>Walkthrough</span></span>
+    </div>
+  </div>
+
+  <!-- Capabilities -->
+  <div id="ld-cap" style="scroll-margin-top:80px">
+    <h2 style="font-size:22px;font-weight:700;color:var(--t1);margin:0 0 20px 0;padding-bottom:10px;border-bottom:2px solid #06b6d4">Capabilities</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+      <div style="padding:18px 20px;border:1px solid var(--border);border-radius:12px;border-top:3px solid #06b6d4;background:var(--bg2)">
+        <div style="font-size:15px;font-weight:700;color:var(--t1);margin-bottom:6px">Measurement</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.55">Measure room areas, floor plans, and layouts directly from 3D point clouds.</div>
+      </div>
+      <div style="padding:18px 20px;border:1px solid var(--border);border-radius:12px;border-top:3px solid #0284c7;background:var(--bg2)">
+        <div style="font-size:15px;font-weight:700;color:var(--t1);margin-bottom:6px">Semantic Segmentation</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.55">Classify roads, markings, buildings, vegetation, poles, cars, fences, and utility lines.</div>
+      </div>
+      <div style="padding:18px 20px;border:1px solid var(--border);border-radius:12px;border-top:3px solid #8b5cf6;background:var(--bg2)">
+        <div style="font-size:15px;font-weight:700;color:var(--t1);margin-bottom:6px">Prompt-Based Detection</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.55">Isolate target objects and instances inside 3D scenes using natural prompts.</div>
+      </div>
+      <div style="padding:18px 20px;border:1px solid var(--border);border-radius:12px;border-top:3px solid #10b981;background:var(--bg2)">
+        <div style="font-size:15px;font-weight:700;color:var(--t1);margin-bottom:6px">Virtual Walkthrough</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.55">Navigate through real LiDAR scans with planned paths and live X, Y, Z heading.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Showcase Images -->
+  <div id="ld-images" style="scroll-margin-top:80px;margin-top:44px">
+    <h2 style="font-size:22px;font-weight:700;color:var(--t1);margin:0 0 20px 0;padding-bottom:10px;border-bottom:2px solid #06b6d4">Images</h2>
+    <div style="display:grid;grid-template-columns:1fr;gap:20px">
+      <div class="image-container" style="border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg2)">
+        <img src="images/lidar_room_measurement.jpg" alt="3D LiDAR room measurement and floor plan output" style="width:100%;display:block">
+        <div style="padding:10px 16px;font-size:13.5px;font-weight:600;color:var(--t1)">3D Room Measurement &amp; Floor Plan</div>
+      </div>
+      <div class="image-container" style="border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg2)">
+        <img src="images/lidar_prompt_segmentation.jpg" alt="Point cloud segmentation with prompt aspect" style="width:100%;display:block">
+        <div style="padding:10px 16px;font-size:13.5px;font-weight:600;color:var(--t1)">Point Cloud Segmentation + Prompt Aspect</div>
+      </div>
+      <div class="image-container" style="border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg2)">
+        <img src="images/lidar_semantic_segmentation.jpg" alt="Multi-class LiDAR semantic segmentation" style="width:100%;display:block">
+        <div style="padding:10px 16px;font-size:13.5px;font-weight:600;color:var(--t1)">Multi-Class Semantic Segmentation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo Videos -->
+  <div id="ld-demos" style="scroll-margin-top:80px;margin-top:44px">
+    <h2 style="font-size:22px;font-weight:700;color:var(--t1);margin:0 0 20px 0;padding-bottom:10px;border-bottom:2px solid #06b6d4">Videos</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+      <div class="demo-card">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/5NGOHXGA1lc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">LiDAR Segmentation, Detection &amp; Measurement</div>
+        </div>
+      </div>
+      <div class="demo-card">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/dW5DlmIHddw" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Virtual Walkthrough of a LiDAR Point Cloud</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
 <!-- ===== PUBLICATIONS PAGE ===== -->
 <div class="pg" id="pg-publications" data-lib="Publications">
 <div class="ct">
@@ -4376,6 +4488,7 @@ print(results)</code></pre>
 
 </div>
 </div>
+
 <!-- ===== IDEA TO PoC PAGE ===== -->
 <div class="pg" id="pg-ideatopoc" data-lib="Idea to PoC">
 <div class="ct">
@@ -4385,6 +4498,37 @@ print(results)</code></pre>
       Idea to PoC
     </h1>
     <p style="color:var(--t2);font-size:15px;max-width:600px;margin:12px auto 0">Experimental projects built from scratch. Each one explores a real problem, ships a working prototype, and stays open-source.</p>
+  </div>
+
+  <!-- PoC: Vision Intelligence -->
+  <div style="border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:24px;transition:box-shadow .2s" onmouseover="this.style.boxShadow='0 4px 24px rgba(0,0,0,.08)'" onmouseout="this.style.boxShadow='none'">
+    <div style="height:4px;background:linear-gradient(90deg,#0ea5e9,#6366f1)"></div>
+    <div style="padding:24px 28px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px">
+        <span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;background:rgba(14,165,233,.12);color:#0ea5e9">Vision AI</span>
+        <span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;background:rgba(99,102,241,.1);color:#6366f1">Multi-Agent</span>
+        <span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;background:rgba(139,92,246,.1);color:#8b5cf6">Vision-Language</span>
+        <span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;background:rgba(16,185,129,.1);color:#10b981">Local-First</span>
+        <span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;background:rgba(100,116,139,.1);color:#64748b">2026</span>
+      </div>
+      <h3 style="font-size:17px;font-weight:700;color:var(--t1);margin:0 0 8px 0;line-height:1.4">Vision Intelligence</h3>
+      <p style="font-size:13px;color:var(--t2);margin:0 0 12px 0;line-height:1.6">Vision Intelligence is a local-first, multi-agent Vision AI platform developed under Arikizui Lab, designed to bring computer vision, visual reasoning, and vision-language models together in a unified development environment. It enables users to analyse images, videos, and live webcam streams, build and manage custom vision agents, perform object detection, segmentation, tracking, and action recognition, and experiment with local visual intelligence. The platform follows an eight-stage, NeMo-inspired AI lifecycle covering data curation, development, evaluation, deployment, monitoring, and continuous improvement, providing an integrated environment to build, experiment with, and manage vision AI applications.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
+        <span style="font-size:11px;padding:2px 8px;border-radius:4px;background:var(--bg2);color:var(--t2)">Object Detection</span>
+        <span style="font-size:11px;padding:2px 8px;border-radius:4px;background:var(--bg2);color:var(--t2)">Segmentation</span>
+        <span style="font-size:11px;padding:2px 8px;border-radius:4px;background:var(--bg2);color:var(--t2)">Tracking</span>
+        <span style="font-size:11px;padding:2px 8px;border-radius:4px;background:var(--bg2);color:var(--t2)">Action Recognition</span>
+        <span style="font-size:11px;padding:2px 8px;border-radius:4px;background:var(--bg2);color:var(--t2)">VLMs</span>
+        <span style="font-size:11px;padding:2px 8px;border-radius:4px;background:var(--bg2);color:var(--t2)">Custom Vision Agents</span>
+        <span style="font-size:11px;padding:2px 8px;border-radius:4px;background:var(--bg2);color:var(--t2)">8-Stage Lifecycle</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <a href="https://github.com/VK-Ant/Vision-intelligence" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;background:#24292e;color:#fff;text-decoration:none;transition:opacity .2s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
   </div>
 
   <!-- PoC: VK-GenDetectAI -->
@@ -4631,6 +4775,7 @@ print(results)</code></pre>
 
 </div>
 </div>
+
 <!-- ===== DEMOS PAGE ===== -->
 <div class="pg" id="pg-demos" data-lib="Demos">
 <div class="ct">
@@ -4729,11 +4874,199 @@ print(results)</code></pre>
       </div>
     </div>
 
+    <!-- DEMO 5: LLM Inference Benchmark -->
+    <div class="demo-card">
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/0J9zcFHui5U" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <div class="video-title">LLM Inference Benchmark: Ollama, vLLM &amp; SGLang</div>
+        <div class="video-desc">Comparing Ollama, vLLM, and SGLang across AI infrastructure and inference performance metrics.</div>
+        <div class="video-tags">
+          <span class="video-tag">LLM</span>
+          <span class="video-tag">Ollama</span>
+          <span class="video-tag">vLLM</span>
+          <span class="video-tag">SGLang</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO 6: DocGraph AI -->
+    <div class="demo-card">
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/9q-qgGw2xw0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <div class="video-title">DocGraph AI: Document Intelligence Platform</div>
+        <div class="video-desc">Production-ready document intelligence platform built with Docker, Kubernetes, and AI inference pipelines.</div>
+        <div class="video-tags">
+          <span class="video-tag">DocGraph AI</span>
+          <span class="video-tag">Docker</span>
+          <span class="video-tag">Kubernetes</span>
+          <span class="video-tag">Document AI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO 7: AI-Powered 3D Avatar Animation -->
+    <div class="demo-card">
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/XZvD0EDVZ1k" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <div class="video-title">AI-Powered 3D Avatar Animation</div>
+        <div class="video-desc">3D avatar animation featuring Google GNM, facial expressions, and OpenXR blendshapes.</div>
+        <div class="video-tags">
+          <span class="video-tag">3D Avatar</span>
+          <span class="video-tag">Google GNM</span>
+          <span class="video-tag">OpenXR</span>
+          <span class="video-tag">Animation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO 8: LiDAR Point Cloud Virtual Walkthrough -->
+    <div class="demo-card">
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/dW5DlmIHddw" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <div class="video-title">Virtual Walkthrough of a LiDAR Point Cloud</div>
+        <div class="video-desc">Python-based 3D spatial navigation and interactive virtual walkthrough of a LiDAR point cloud.</div>
+        <div class="video-tags">
+          <span class="video-tag">LiDAR</span>
+          <span class="video-tag">Point Cloud</span>
+          <span class="video-tag">3D Navigation</span>
+          <span class="video-tag">Python</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO 9: Vision Intelligence -->
+    <div class="demo-card">
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/_XS0ye8LbEc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <div class="video-title">Vision Intelligence: Multi-Agent Vision AI</div>
+        <div class="video-desc">Build local-first, multi-agent Vision AI workflows with Arikizui Lab for visual reasoning and analysis.</div>
+        <div class="video-tags">
+          <span class="video-tag">Vision AI</span>
+          <span class="video-tag">Multi-Agent</span>
+          <span class="video-tag">Local-First</span>
+          <span class="video-tag">Arikizui Lab</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO 10: Visual Odometry vs VPS -->
+    <div class="demo-card">
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/FSuEGkM2Zhg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <div class="video-title">Visual Odometry vs VPS Explained</div>
+        <div class="video-desc">Comparing Visual Odometry and Visual Positioning Systems with camera tracking in Python and OpenCV.</div>
+        <div class="video-tags">
+          <span class="video-tag">Visual Odometry</span>
+          <span class="video-tag">VPS</span>
+          <span class="video-tag">OpenCV</span>
+          <span class="video-tag">Camera Tracking</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO 11: Improving Text-to-3D Reconstruction -->
+    <div class="demo-card">
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/txsL1-yIDJ8" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <div class="video-title">Improving Text-to-3D Reconstruction</div>
+        <div class="video-desc">Enhancing text-to-3D pipelines using RL adaptive lighting, GAN upscaling, and Stable Delight.</div>
+        <div class="video-tags">
+          <span class="video-tag">Text-to-3D</span>
+          <span class="video-tag">RL</span>
+          <span class="video-tag">GAN</span>
+          <span class="video-tag">AHIFA3D</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO 12: VK Omnisight AI -->
+    <div class="demo-card">
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/ue2djuU7uqU" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <div class="video-title">VK Omnisight AI: Product Intelligence</div>
+        <div class="video-desc">Building a multimodal product intelligence application powered by Gemini 3 Pro.</div>
+        <div class="video-tags">
+          <span class="video-tag">Omnisight AI</span>
+          <span class="video-tag">Gemini 3 Pro</span>
+          <span class="video-tag">Multimodal</span>
+          <span class="video-tag">Product AI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO 13: VK Medical AI -->
+    <div class="demo-card">
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/XKpfTRZdgq4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <div class="video-title">VK Medical AI: Healthcare Prototype</div>
+        <div class="video-desc">Building a multimodal healthcare AI prototype powered by Google MedGemma.</div>
+        <div class="video-tags">
+          <span class="video-tag">Medical AI</span>
+          <span class="video-tag">MedGemma</span>
+          <span class="video-tag">Healthcare</span>
+          <span class="video-tag">Multimodal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO 14: VK Vogue Kinetic -->
+    <div class="demo-card">
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/imCl-eDJL3g" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <div class="video-title">VK Vogue Kinetic: Virtual Try-On</div>
+        <div class="video-desc">AI-powered fashion personalization and virtual try-on experience.</div>
+        <div class="video-tags">
+          <span class="video-tag">Vogue Kinetic</span>
+          <span class="video-tag">Virtual Try-On</span>
+          <span class="video-tag">Fashion AI</span>
+          <span class="video-tag">Personalization</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO 15: 3D Gaussian Splatting + YOLO + SAM2 -->
+    <div class="demo-card">
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/1NibGbeSeVI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <div class="video-title">3D Gaussian Splatting + YOLO + SAM2</div>
+        <div class="video-desc">From 84 images to 3D object segmentation combining Gaussian Splatting, YOLO, and SAM2.</div>
+        <div class="video-tags">
+          <span class="video-tag">3DGS</span>
+          <span class="video-tag">YOLO</span>
+          <span class="video-tag">SAM2</span>
+          <span class="video-tag">Segmentation</span>
+        </div>
+      </div>
+    </div>
+
   </div><!-- /demo-grid -->
 
 </div>
 </div>
-<!-- ===== ABOUT PAGE ===== -->
+
+<!-- ===== SPATIAL INTELLIGENCE OVERVIEW ===== -->
 <div class="pg" id="pg-spatial" data-lib="Spatial Intelligence">
   <section class="hero-wn3">
     <canvas class="hero-particles" aria-hidden="true"></canvas>
@@ -4768,9 +5101,17 @@ print(results)</code></pre>
         <div class="lc-b"><span>Paper</span><span>GitHub</span></div>
       </div>
     </div>
+    <div class="lgrid-sec-title">LiDAR &amp; Point Clouds</div>
+    <div class="lgrid">
+      <div class="lc spotlight-card" style="--card-accent:#06b6d4" onclick="go('lidar')">
+        <div><div class="lc-n" style="color:#06b6d4">LiDAR Intelligence</div><div class="lc-tag">Segment, Measure, Navigate</div><div class="lc-d">LiDAR data, prompt-based point cloud segmentation, detection, floor plan measurement, and virtual walkthroughs.</div></div>
+        <div class="lc-b"><span>.LAS / .LAZ / .PLY</span><span>Python</span></div>
+      </div>
+    </div>
   </div>
 </div>
 
+<!-- ===== PROJECT STATUS PAGE ===== -->
 <div class="pg" id="pg-projects" data-lib="Projects">
 <div class="ct">
   <h1 class="dt">Project Status</h1>
@@ -4789,6 +5130,7 @@ print(results)</code></pre>
 </div>
 </div>
 
+<!-- ===== ABOUT PAGE ===== -->
 <div class="pg" id="pg-about" data-lib="About">
   <section class="hero-wn3">
     <canvas class="hero-particles" aria-hidden="true"></canvas>
@@ -4859,7 +5201,6 @@ print(results)</code></pre>
   </div>
 </div>
 </div>
-
 
 <button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" title="Back to top">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>

@@ -1,33 +1,73 @@
 # Development
 
-The site is one static page. For editing, the page is split into sections.
-GitHub Pages still serves the single built `index.html`.
+The site is served by GitHub Pages as a single static `index.html`, built from
+separate modular HTML files under `src/`.
 
-## Layout
+## Project Structure
 
-    src/head.html        Shell: <head>, top nav, sidebar, opening <main>
-    src/pages/<id>.html  One file per page section (landing, atlas, ...)
-    src/foot.html        Footer, scripts, closing tags
-    src/order.txt        Section order used when building
-    build.py             Stitches src/ into index.html
-    index.html           Built output. This is what GitHub Pages serves.
-    style.css, script.js Unchanged, edited directly.
+```text
+arikizui-lab/
+├── .nojekyll                      # Disables Jekyll on GitHub Pages
+├── README.md                      # Repository overview
+├── DEVELOPMENT.md                 # This guide
+├── build.py                       # Stitches src/ -> index.html (+ validation)
+├── index.html                     # Generated output served by GitHub Pages
+├── style.css                      # Site stylesheet
+├── projects.js                    # Project status data and renderer
+├── script.js                      # Routing, search, theme, animations
+├── images/                        # Media assets (including images/Arc/)
+└── src/
+    ├── index.template.html        # Master assembly skeleton (@include / @pages)
+    ├── manifest.json              # Ordered registry of all page modules
+    ├── layout/                    # Separated reusable shell HTML partials
+    │   ├── head.html              # <!DOCTYPE>, <head>, meta/OG tags, CSS, <body>
+    │   ├── overlays.html          # Scroll progress bar & ant-colony canvas
+    │   ├── header.html            # Top nav bar, dropdowns, search, toggles
+    │   ├── sidebar.html           # Left collapsible sidebar navigation
+    │   ├── back-to-top.html       # Floating back-to-top button
+    │   ├── footer.html            # Site footer
+    │   └── scripts.html           # Vendor + local scripts, </body></html>
+    └── pages/                     # Every page section as its own HTML file
+        ├── core/                  # landing, home, quickstart, projects, demos, about
+        ├── ecosystem/             # sightrag, sonarwise, docqwise, wavqwise,
+        │                          # adaptive, llmevalkit, antguard
+        ├── runtime/               # antstudio, arikizu
+        ├── spatial/               # spatial, atlas, wildfire, ahifa3d, materialpbr, lidar
+        └── research/              # publications, ideatopoc
+```
 
 ## Workflow
 
-1. Edit a file under `src/` (e.g. `src/pages/atlas.html`).
-2. Run the build:
+1. Edit the matching HTML file under `src/layout/` or `src/pages/<group>/`.
+2. Rebuild `index.html`:
 
-       python3 build.py
+   ```bash
+   python build.py
+   ```
 
-3. Commit the changed `src/` files AND the rebuilt `index.html`, then push.
+3. Verify everything is in sync:
 
-`index.html` is generated. Do not hand-edit it; edit the matching `src/`
-file and rebuild, or your change is overwritten on the next build.
+   ```bash
+   python build.py --check
+   ```
 
-## Add a new section
+4. Commit the updated `src/` files and the rebuilt `index.html`.
 
-1. Create `src/pages/<id>.html` with a `<div class="pg" id="pg-<id>">...</div>`.
-2. Add `<id>` to `src/order.txt` where it should appear.
-3. Add a nav/sidebar link in `src/head.html` calling `go('<id>')`.
-4. Run `python3 build.py`.
+`index.html` is generated. Always edit the matching file under `src/` and
+rebuild, or your changes will be overwritten on the next build.
+
+## Useful Commands
+
+```bash
+python build.py          # Validate src/ and rebuild index.html
+python build.py --check  # Fail if index.html is out of sync with src/
+python build.py --list   # Show all registered pages grouped by domain
+```
+
+## Add a New Page
+
+1. Create `src/pages/<group>/<id>.html` containing `<div class="pg" id="pg-<id>" data-lib="...">...</div>`.
+2. Register it in `src/manifest.json` where it should appear in `<main>`.
+3. Add navigation links in `src/layout/header.html` and/or `src/layout/sidebar.html` calling `go('<id>')`.
+4. Add a search entry in `script.js` (`SI` array) if it should appear in search.
+5. Run `python build.py`.

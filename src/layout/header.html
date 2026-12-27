@@ -1,0 +1,82 @@
+<!-- ===== TOP NAVIGATION BAR ===== -->
+<header class="hdr">
+  <button class="ham" onclick="document.getElementById('sb').classList.toggle('open')" aria-label="Toggle Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+  </button>
+
+  <div class="hdr-left">
+    <button class="sb-toggle-btn" id="sbToggleBtn" onclick="toggleSidebar()" title="Hide / Extend Sidebar" aria-label="Toggle Sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <line x1="9" y1="3" x2="9" y2="21"/>
+      </svg>
+    </button>
+    <a class="hdr-logo" onclick="go('landing')">
+      <img src="images/arikizui_lab_logo.png?v=2" alt="Arikizui Lab" style="border-radius:50%">
+      <span class="hdr-brand-title">Arikizui <span>Lab</span></span>
+    </a>
+    <ul class="hdr-nav">
+      <li class="hdr-dropdown">
+        <a href="#" onclick="event.preventDefault()">Projects <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="hdr-dd-menu dd-wide"><div class="hdr-dd-inner">
+          <div class="dd-overview"><a onclick="go('home')"><span class="dd-dot" style="background:#ea580c"></span>Ant Intelligence Overview</a><a onclick="go('spatial')"><span class="dd-dot" style="background:#0d9488"></span>Spatial Intelligence Overview</a></div>
+          <div><div class="dd-group-label">Retrieval Systems</div>
+            <a onclick="go('sightrag')"><span class="dd-dot" style="background:#00c896"></span>SightRAG</a>
+            <a onclick="go('sonarwise')"><span class="dd-dot" style="background:#f97316"></span>Sonarwise</a>
+            <a onclick="go('docqwise')"><span class="dd-dot" style="background:#16a34a"></span>DocQWise</a>
+            <a onclick="go('adaptive')"><span class="dd-dot" style="background:#eab308"></span>Adaptive Intelligence</a></div>
+          <div><div class="dd-group-label">Forecasting &amp; Trust</div>
+            <a onclick="go('wavqwise')"><span class="dd-dot" style="background:#8b5cf6"></span>WavqWise</a>
+            <a onclick="go('llmevalkit')"><span class="dd-dot" style="background:#ec4899"></span>LLMEvalKit</a>
+            <a onclick="go('antguard')"><span class="dd-dot" style="background:#3b82f6"></span>AntGuard</a></div>
+          <div><div class="dd-group-label">OS &amp; Studio</div>
+            <a onclick="go('arikizu')"><span class="dd-dot" style="background:#c75c2a"></span>Arikizu OS</a>
+            <a onclick="go('antstudio')"><span class="dd-dot" style="background:#f5a623"></span>Ant Studio</a></div>
+          <div><div class="dd-group-label">Spatial Intelligence</div>
+            <a onclick="go('atlas')"><span class="dd-dot" style="background:#e67e22"></span>Atlas Geo Intelligence</a>
+            <a onclick="go('wildfire')"><span class="dd-dot" style="background:#ef4444"></span>Wildfire and Flood</a>
+            <a onclick="go('ahifa3d')"><span class="dd-dot" style="background:#8b5cf6"></span>AHIFA3D</a>
+            <a onclick="go('materialpbr')"><span class="dd-dot" style="background:#f59e0b"></span>Material PBR</a>
+            <a onclick="go('lidar')"><span class="dd-dot" style="background:#06b6d4"></span>LiDAR Intelligence</a></div>
+        </div></div>
+      </li>
+      <li class="hdr-dropdown">
+        <a href="#" onclick="event.preventDefault()">Research <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:0;margin-left:2px"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="hdr-dd-menu"><div class="hdr-dd-inner">
+          <a onclick="go('publications')"><span class="dd-dot" style="background:#6366f1"></span>Publications</a>
+          <a onclick="go('ideatopoc')"><span class="dd-dot" style="background:#06b6d4"></span>Idea to PoC</a>
+        </div></div>
+      </li>
+      <li><a href="#demos" onclick="go('demos')">Demos</a></li>
+      <li><a href="#projects" onclick="go('projects')">Status</a></li>
+      <li><a href="#about" onclick="go('about')">About</a></li>
+    </ul>
+  </div>
+
+  <div class="hdr-search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="si" placeholder="Search documentation..." oninput="search(this.value)" onfocus="search(this.value)" onblur="setTimeout(()=>document.getElementById('srb').classList.remove('show'),200)">
+    <div class="sr-box" id="srb"></div>
+  </div>
+
+  <div class="hdr-right">
+    <button class="icon-btn ant-toggle-btn active" onclick="toggleAnts()" title="Toggle Walking Ants" id="antToggleBtn" aria-label="Toggle Walking Ants">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="12" cy="6.2" rx="2.1" ry="2.4"/>
+        <ellipse cx="12" cy="11.4" rx="1.6" ry="2.2"/>
+        <ellipse cx="12" cy="17.2" rx="2.7" ry="3.6"/>
+        <path d="M10.6 4.2L8.4 2M13.4 4.2L15.6 2"/>
+        <path d="M10.4 10.2L6.5 8.2M13.6 10.2L17.5 8.2"/>
+        <path d="M10.3 12.2L6 13.5M13.7 12.2L18 13.5"/>
+        <path d="M10.2 15.2L6.4 18.8M13.8 15.2L17.6 18.8"/>
+      </svg>
+    </button>
+    <button class="icon-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode" id="themeBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="themeIcon"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+    <a href="https://github.com/VK-Ant" target="_blank" rel="noopener noreferrer" class="icon-btn" title="GitHub">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+    <a href="https://pypi.org/user/Venkat_VK/" target="_blank" rel="noopener noreferrer" class="newsletter-btn">PyPI Packages</a>
+  </div>
+</header>
