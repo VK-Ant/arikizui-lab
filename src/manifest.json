@@ -100,21 +100,12 @@
       "file": "pages/spatial/materialpbr.html"
     },
     {
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> f6b37e3724bf1a66d18c0e36ea0a543055751e98
       "id": "lidar",
       "group": "spatial",
       "title": "LiDAR Intelligence",
       "file": "pages/spatial/lidar.html"
     },
     {
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 31f698906e6061e598e4a5df12f1f939f578db91
->>>>>>> f6b37e3724bf1a66d18c0e36ea0a543055751e98
       "id": "publications",
       "group": "research",
       "title": "Publications",
