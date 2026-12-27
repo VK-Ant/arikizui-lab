@@ -1,5 +1,5 @@
 // Set to false when Arikizui Lab resumes active development to hide the Current Status banner everywhere
-const SHOW_CURRENT_STATUS = true;
+const SHOW_CURRENT_STATUS = false;
 
 function applyStatusBannerVisibility() {
   document.querySelectorAll('.current-status-banner').forEach(el => {
@@ -62,7 +62,7 @@ function go(p, sec) {
     });
   }
 
-  if (p === 'home' || p === 'landing') {
+  if (p === 'home' || p === 'landing' || p === 'spatial') {
     document.body.classList.add('home-active');
   } else {
     document.body.classList.remove('home-active');
@@ -144,6 +144,9 @@ const SI = [
   {l:'Ant Studio',p:'antstudio',t:'ant studio cli sdk pipeline tracking docker forecast extract document ask anomaly ollama openai build run control'},
   {l:'Publications',p:'publications',t:'research publications papers arxiv researchgate journal adaptive retrieval pbr shader 3d reconstruction cnc pcb'},
   {l:'Idea to PoC',p:'ideatopoc',t:'idea poc proof of concept voice agent vk voice conversational ai browser llm litert gemma whisper kokoro tts ollama local computer vision exploration detection segmentation classification generative medium shelf intelligence retail vlm qwen gemma planogram stock responsible ai safety governance compliance llm security pii bias hipaa nist gdpr cosai guardrails chatbot multimodal pdf csv vision audio translator streamlit gemini 107 languages attendance face recognition jetson agx xavier edge diabetic retinopathy detection healthcare medical imaging gradio webapp gendetect vk-gendetectai ai generated content detection deepfake forensic signals explainable image video audio synthetic media provenance'},
+  {l:'Spatial Intelligence',p:'spatial',t:'spatial intelligence geoai atlas wildfire flood digital twin 3d reconstruction material pbr ahifa3d'},
+  {l:'Wildfire and Flood Prediction',p:'wildfire',t:'wildfire flood prediction digital twin research'},
+  {l:'Project Status',p:'projects',t:'projects status active hold stopped completed'},
   {l:'Demos',p:'demos',t:'demo video showcase example workflow multi-library integration pipeline end-to-end'},
   {l:'Arikizu OS',p:'arikizu',t:'arikizu os edge runtime rust supervisor worker jetson raspberry pi offline device binary capability api dashboard audit multimodal vision action search agents mcp custom capability troubleshooting promote mediapipe segformer vlm install'},
   {l:'Atlas - Geo Intelligence',p:'atlas',t:'atlas geo intelligence globe cesium 3d voice assistant destinations places reach isochrone transport transit satellite change ndvi ndwi land cover detect route osrm overpass wikipedia wikidata esa worldcover sentinel city2graph farming hazards dams crops flood watch flood risk climate lens surface temperature landsat planetary computer open-meteo rainfall forecast wavqwise google photorealistic 3d tiles cesium ion'},
@@ -289,7 +292,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initSpotlightCards();
   initAntColony();
   const yr = document.getElementById('footer-year');
-  if (yr) yr.textContent = new Date().getFullYear();
+  const now = new Date().getFullYear();
+  if (yr) yr.textContent = now;
 });
 
 document.addEventListener('click', e => {

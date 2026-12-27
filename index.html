@@ -55,28 +55,27 @@
       <span class="hdr-brand-title">Arikizui <span>Lab</span></span>
     </a>
     <ul class="hdr-nav">
-      <li><a href="#home" onclick="go('home')">Ant Intelligence</a></li>
       <li class="hdr-dropdown">
-        <a href="#" onclick="event.preventDefault()">Explore <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="vertical-align:0;margin-left:2px"><path d="M6 9l6 6 6-6"/></svg></a>
-        <div class="hdr-dd-menu"><div class="hdr-dd-inner">
-          <div class="dd-group-label">Edge AI & Studio</div>
-          <a onclick="go('arikizu')"><span class="dd-dot" style="background:var(--az)"></span>Arikizu OS</a>
-          <a onclick="go('antstudio')"><span class="dd-dot" style="background:var(--as)"></span>Ant Studio</a>
-          <div class="dd-group-label">Ant Intelligence Ecosystem</div>
-          <a onclick="go('home')"><span class="dd-dot" style="background:#2563eb"></span>Overview</a>
-          <a onclick="go('sightrag')"><span class="dd-dot" style="background:var(--sr)"></span>SightRAG</a>
-          <a onclick="go('sonarwise')"><span class="dd-dot" style="background:var(--so)"></span>Sonarwise</a>
-          <a onclick="go('docqwise')"><span class="dd-dot" style="background:var(--dq)"></span>DocQWise</a>
-          <a onclick="go('wavqwise')"><span class="dd-dot" style="background:var(--wq)"></span>WavqWise</a>
-          <a onclick="go('adaptive')"><span class="dd-dot" style="background:var(--ai)"></span>Adaptive Intelligence</a>
-          <a onclick="go('llmevalkit')"><span class="dd-dot" style="background:var(--ek)"></span>LLMEvalKit</a>
-          <a onclick="go('antguard')"><span class="dd-dot" style="background:var(--ag)"></span>AntGuard</a>
-          <div class="dd-group-label">Spatial Intelligence</div>
-          <a onclick="go('atlas')"><span class="dd-dot" style="background:var(--at)"></span>Atlas Geo Intelligence</a>
-          <a onclick="go('ahifa3d')"><span class="dd-dot" style="background:#8b5cf6"></span>AHIFA3D</a>
-          <a onclick="go('materialpbr')"><span class="dd-dot" style="background:#f59e0b"></span>Material PBR</a>
-          <div class="dd-group-label">Idea to PoC</div>
-          <a onclick="go('ideatopoc')"><span class="dd-dot" style="background:#06b6d4"></span>Idea to PoC</a>
+        <a href="#" onclick="event.preventDefault()">Projects <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="hdr-dd-menu dd-wide"><div class="hdr-dd-inner">
+          <div class="dd-overview"><a onclick="go('home')"><span class="dd-dot" style="background:#ea580c"></span>Ant Intelligence Overview</a><a onclick="go('spatial')"><span class="dd-dot" style="background:#0d9488"></span>Spatial Intelligence Overview</a></div>
+          <div><div class="dd-group-label">Retrieval Systems</div>
+            <a onclick="go('sightrag')"><span class="dd-dot" style="background:#00c896"></span>SightRAG</a>
+            <a onclick="go('sonarwise')"><span class="dd-dot" style="background:#f97316"></span>Sonarwise</a>
+            <a onclick="go('docqwise')"><span class="dd-dot" style="background:#16a34a"></span>DocQWise</a>
+            <a onclick="go('adaptive')"><span class="dd-dot" style="background:#eab308"></span>Adaptive Intelligence</a></div>
+          <div><div class="dd-group-label">Forecasting &amp; Trust</div>
+            <a onclick="go('wavqwise')"><span class="dd-dot" style="background:#8b5cf6"></span>WavqWise</a>
+            <a onclick="go('llmevalkit')"><span class="dd-dot" style="background:#ec4899"></span>LLMEvalKit</a>
+            <a onclick="go('antguard')"><span class="dd-dot" style="background:#3b82f6"></span>AntGuard</a></div>
+          <div><div class="dd-group-label">OS &amp; Studio</div>
+            <a onclick="go('arikizu')"><span class="dd-dot" style="background:#c75c2a"></span>Arikizu OS</a>
+            <a onclick="go('antstudio')"><span class="dd-dot" style="background:#f5a623"></span>Ant Studio</a></div>
+          <div><div class="dd-group-label">Spatial Intelligence</div>
+            <a onclick="go('atlas')"><span class="dd-dot" style="background:#e67e22"></span>Atlas Geo Intelligence</a>
+            <a onclick="go('wildfire')"><span class="dd-dot" style="background:#ef4444"></span>Wildfire and Flood</a>
+            <a onclick="go('ahifa3d')"><span class="dd-dot" style="background:#8b5cf6"></span>AHIFA3D</a>
+            <a onclick="go('materialpbr')"><span class="dd-dot" style="background:#f59e0b"></span>Material PBR</a></div>
         </div></div>
       </li>
       <li class="hdr-dropdown">
@@ -87,6 +86,7 @@
         </div></div>
       </li>
       <li><a href="#demos" onclick="go('demos')">Demos</a></li>
+      <li><a href="#projects" onclick="go('projects')">Status</a></li>
       <li><a href="#about" onclick="go('about')">About</a></li>
     </ul>
   </div>
@@ -161,6 +161,7 @@
   </div>
   <div class="sb-sec">
     <div class="sb-t">Spatial Intelligence</div>
+    <a class="sb-l" data-p="spatial" onclick="go('spatial')"><span class="d" style="background:#0d9488"></span>Overview</a>
     <a class="sb-l" data-p="atlas" onclick="go('atlas');tsub('sub-at')">
       <span class="d" style="background:var(--at)"></span> Atlas
     </a>
@@ -184,6 +185,7 @@
       <a class="sb-l" onclick="go('ahifa3d','ah-setup')">Setup</a>
       <a class="sb-l" onclick="go('ahifa3d','ah-future')">Future Work</a>
     </div>
+    <a class="sb-l" data-p="wildfire" onclick="go('wildfire')"><span class="d" style="background:#ef4444"></span>Wildfire and Flood</a>
     <a class="sb-l" data-p="materialpbr" onclick="go('materialpbr');tsub('sub-mp')">
       <span class="d" style="background:#f59e0b"></span> Material PBR
     </a>
@@ -310,6 +312,10 @@
       <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
       Demos
     </a>
+    <a class="sb-l" data-p="projects" onclick="go('projects')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Status
+    </a>
     <a class="sb-l" data-p="about" onclick="go('about')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
       About
@@ -340,94 +346,9 @@
       </div>
     </div>
   </section>
-
-  <!-- Project Cards -->
-  <div class="lgrid-container">
-    <div style="display:flex;flex-direction:column;gap:20px;margin-bottom:20px">
-
-      <!-- ===== CURRENT STATUS BANNER (Toggle via SHOW_CURRENT_STATUS in script.js) ===== -->
-      <div class="current-status-banner spotlight-card" style="--card-accent:#f59e0b; padding:24px 28px; margin-bottom:24px; border:1px solid rgba(245,158,11,.35); border-radius:14px; background:linear-gradient(135deg, rgba(245,158,11,.08), rgba(16,185,129,.04));">
-        <div style="display:inline-flex; align-items:center; gap:8px; padding:4px 12px; border-radius:20px; background:rgba(245,158,11,.14); margin-bottom:12px;">
-          <span style="width:8px; height:8px; border-radius:50%; background:#f59e0b; display:inline-block; box-shadow:0 0 8px #f59e0b;"></span>
-          <span style="font-size:11.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#d97706;">Current Status</span>
-        </div>
-        <p style="font-size:15px; font-weight:600; color:var(--t1); line-height:1.65; margin:0 0 8px 0;">
-          Arikizui Lab is currently on a temporary pause as I focus on my next phase of professional and engineering pursuits.
-        </p>
-        <p style="font-size:14px; color:var(--t2); line-height:1.65; margin:0 0 12px 0;">
-          Existing projects, research, and open-source work remain available. I'll return to continue building and exploring new possibilities.
-        </p>
-        <div style="font-size:14px; font-weight:600; color:#16a34a;">
-          🌱 See you in the next chapter!
-        </div>
-      </div>
-      <!-- ===== END CURRENT STATUS BANNER ===== -->
-
-      <div style="text-align: center; margin-bottom: 40px;">
-
-          <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-              <span class="live-beacon" style="width: 9px; height: 9px; background: #22c55e; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #22c55e;"></span>
-              <span style="font-size: 12px; font-weight: 600; color: #22c55e; letter-spacing: 1.5px;">
-                  CURRENT FOCUS
-              </span>
-          </div>
-
-          <h2 style="font-size: 28px; font-weight: 700; margin: 0 0 10px;">
-              Building What's Next
-          </h2>
-
-          <p style="font-size: 14px; opacity: 0.7; margin: 0;">
-              Independent engineering, open-source innovation, and applied AI research.
-          </p>
-
-      </div>
-
-
-      <!-- Ant Intelligence Ecosystem -->
-      <div class="showcase-card spotlight-card" style="--card-accent:#2563eb;padding:24px;border:1px solid var(--border);border-radius:14px;cursor:pointer" onclick="go('home')">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-          <img src="images/logo.png" alt="Ant Intelligence" style="width:44px;height:44px;border-radius:10px">
-          <div>
-            <div style="font-size:18px;font-weight:700;color:var(--t1)">Ant Intelligence Ecosystem</div>
-            <div style="font-size:13px;color:var(--t3)">Open Source AI Libraries</div>
-          </div>
-        </div>
-        <p style="font-size:14px;color:var(--t2);line-height:1.65;margin:0 0 12px 0">Seven Python libraries on PyPI covering LLM evaluation, agentic RAG, MCP integration, document intelligence, multimodal search, time-series intelligence, and AI governance. Unified through Ant Studio CLI and SDK.</p>
-        <div class="lc-b"><span>Open Source</span><span>7 Libraries</span><span>PyPI</span><span>Apache 2.0</span></div>
-      </div>
-
-      <!-- Arikizu OS -->
-      <div class="showcase-card spotlight-card" style="--card-accent:var(--az);padding:24px;border:1px solid rgba(199,92,42,.25);border-radius:14px;cursor:pointer" onclick="go('arikizu')">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-          <img src="images/arikizu_logo.png" alt="Arikizu OS" style="width:44px;height:44px;border-radius:10px">
-          <div>
-            <div style="font-size:18px;font-weight:700;color:var(--az)">Arikizu OS</div>
-            <div style="font-size:13px;color:var(--t3)">Edge-First AI Runtime</div>
-          </div>
-        </div>
-        <p style="font-size:14px;color:var(--t2);line-height:1.65;margin:0 0 12px 0">Edge-first, privacy-focused local AI runtime for Raspberry Pi, NVIDIA Jetson, and Linux environments. One Rust binary, ten Python workers, one HTTP API. No cloud required.</p>
-        <div class="lc-b"><span>Edge AI</span><span>Rust + Python</span><span>Offline-first</span></div>
-      </div>
-
-      <!-- Spatial Intelligence -->
-      <div class="showcase-card spotlight-card" style="--card-accent:var(--at);padding:24px;border:1px solid rgba(230,126,34,.25);border-radius:14px;cursor:pointer" onclick="go('atlas')">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-          <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#4f46e5);display:flex;align-items:center;justify-content:center">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          </div>
-          <div>
-            <div style="font-size:18px;font-weight:700;color:var(--t1)">Spatial Intelligence</div>
-            <div style="font-size:13px;color:var(--t3)">Atlas Geo Intelligence, 3D Vision, Research</div>
-          </div>
-        </div>
-        <p style="font-size:14px;color:var(--t2);line-height:1.65;margin:0 0 12px 0">3D Computer Vision, Visual Localization, Spatial AI, and multimodal intelligence. Includes Atlas Geo Intelligence: conversational geospatial AI with 3D CesiumJS globe, voice AI, and seven geo tools.</p>
-        <div class="lc-b"><span>Atlas</span><span>3DGS</span><span>NeRF</span><span>Point Cloud</span><span>Research</span></div>
-      </div>
-
-    </div>
-
-  </div>
+  <a class="now-strip" id="now-strip" href="#projects" hidden></a>
 </div>
+
 <!-- ===== HOME PAGE ===== -->
 <div class="pg on" id="pg-home">
   <section class="hero-wn3">
@@ -4078,6 +3999,17 @@ TextTo3DReconstruction.ipynb</code></pre>
 </div>
 </div>
 <!-- ===== MATERIAL PBR - Interpretable Material Classification ===== -->
+<div class="pg" id="pg-wildfire" data-lib="Wildfire and Flood Prediction">
+<div class="ct">
+  <div style="text-align:center;margin:48px 0 32px">
+    <h1 class="dt" style="font-size:32px">Wildfire and Flood Prediction</h1>
+    <p class="pr">Predicting wildfire and flood risk with a digital twin approach.</p>
+    <p><span class="pj-badge pj-active">Actively in development</span></p>
+  </div>
+  <div class="note"><p class="pr">Research-level project, 2027. Details will be added here as the work progresses.</p></div>
+</div>
+</div>
+
 <div class="pg" id="pg-materialpbr" data-lib="Material PBR">
 <div class="ct">
 
@@ -4802,6 +4734,61 @@ print(results)</code></pre>
 </div>
 </div>
 <!-- ===== ABOUT PAGE ===== -->
+<div class="pg" id="pg-spatial" data-lib="Spatial Intelligence">
+  <section class="hero-wn3">
+    <canvas class="hero-particles" aria-hidden="true"></canvas>
+    <div class="hero-wn3-circles"><span class="orb-dot orb-dot-1"></span><span class="orb-dot orb-dot-2"></span></div>
+    <div class="hero-wn3-circles-outer"></div>
+    <div class="hero-content">
+      <h1>Spatial<br>Intelligence</h1>
+      <p>GeoAI, 3D reconstruction, and visual understanding of real places and materials.</p>
+    </div>
+  </section>
+
+  <div class="lgrid-container">
+    <div class="lgrid-sec-title">GeoAI</div>
+    <div class="lgrid">
+      <div class="lc spotlight-card" style="--card-accent:#e67e22" onclick="go('atlas')">
+        <div><div class="lc-n" style="color:#e67e22">Atlas Geo Intelligence</div><div class="lc-tag">Explore, Discover, Understand</div><div class="lc-d">Conversational geospatial AI with a 3D CesiumJS globe, voice AI, and geo tools.</div></div>
+        <div class="lc-b"><span>CesiumJS</span><span>Local-first</span></div>
+      </div>
+      <div class="lc spotlight-card" style="--card-accent:#ef4444" onclick="go('wildfire')">
+        <div><div class="lc-n" style="color:#ef4444">Wildfire and Flood Prediction</div><div class="lc-tag">Digital twin</div><div class="lc-d">Research on predicting wildfire and flood risk with a digital twin approach.</div></div>
+        <div class="lc-b"><span>Research</span><span>2027</span></div>
+      </div>
+    </div>
+    <div class="lgrid-sec-title">3D Reconstruction &amp; Materials</div>
+    <div class="lgrid">
+      <div class="lc spotlight-card" style="--card-accent:#8b5cf6" onclick="go('ahifa3d')">
+        <div><div class="lc-n" style="color:#8b5cf6">AHIFA3D</div><div class="lc-tag">Text to 3D</div><div class="lc-d">A generative approach to high fidelity 3D reconstruction from text data.</div></div>
+        <div class="lc-b"><span>arXiv</span><span>GitHub</span></div>
+      </div>
+      <div class="lc spotlight-card" style="--card-accent:#f59e0b" onclick="go('materialpbr')">
+        <div><div class="lc-n" style="color:#f59e0b">Material PBR</div><div class="lc-tag">Interpretable materials</div><div class="lc-d">Interpretable material classification and PBR-based shader calibration.</div></div>
+        <div class="lc-b"><span>Paper</span><span>GitHub</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="pg-projects" data-lib="Projects">
+<div class="ct">
+  <h1 class="dt">Project Status</h1>
+  <p class="ddesc">Status of Arikizui Lab work since 2026.</p>
+  <div id="project-list"></div>
+
+  <h2 class="sh">Current Focus</h2>
+  <p class="pr">Arikizui Lab currently focuses on <strong id="focus-text"></strong>.</p>
+  <div class="note">
+    <p class="pr" id="contact-text"></p>
+    <div class="author-links">
+      <a class="author-btn primary" href="https://www.linkedin.com/in/venkatkumarvk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="author-btn" href="mailto:venkatkumarr.vk99@gmail.com">Email</a>
+    </div>
+  </div>
+</div>
+</div>
+
 <div class="pg" id="pg-about" data-lib="About">
 <div class="ct">
 
@@ -4884,6 +4871,7 @@ print(results)</code></pre>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/yaml.min.js"></script>
+<script src="projects.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
