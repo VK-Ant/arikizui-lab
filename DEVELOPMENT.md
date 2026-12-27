@@ -32,7 +32,15 @@ arikizui-lab/
         ├── ecosystem/             # sightrag, sonarwise, docqwise, wavqwise,
         │                          # adaptive, llmevalkit, antguard
         ├── runtime/               # antstudio, arikizu
+<<<<<<< HEAD
         ├── spatial/               # spatial, atlas, wildfire, ahifa3d, materialpbr, lidar
+=======
+<<<<<<< HEAD
+        ├── spatial/               # spatial, atlas, wildfire, ahifa3d, materialpbr, lidar
+=======
+        ├── spatial/               # spatial, atlas, wildfire, ahifa3d, materialpbr
+>>>>>>> 31f698906e6061e598e4a5df12f1f939f578db91
+>>>>>>> f6b37e3724bf1a66d18c0e36ea0a543055751e98
         └── research/              # publications, ideatopoc
 ```
 
