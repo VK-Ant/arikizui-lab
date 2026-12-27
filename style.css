@@ -1732,3 +1732,6 @@ body:has(#pg-landing.on) .site-footer { height: 66px; padding: 0 16px; align-con
 
 /* Arikizui Lab pages (Landing, About): midnight with orange glow, matching the logo */
 #pg-landing .hero-wn3, #pg-about .hero-wn3 { background-image: radial-gradient(ellipse at 50% 115%, rgba(249,115,22,.6) 0%, transparent 55%), radial-gradient(ellipse at 80% 10%, rgba(37,99,235,.45) 0%, transparent 50%), linear-gradient(160deg, #050816 0%, #0b1230 55%, #111a3d 100%); }
+
+/* Phones: footer lines stack, so hide the dot between them */
+@media (max-width: 480px) { .site-footer .sf-sep { display: none; } }

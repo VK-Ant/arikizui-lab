@@ -16,6 +16,11 @@ const SITE = {
 
 /* ----- 2. PROJECTS: drives the Status page and the line above the footer ----- */
 const PROJECTS = [
+  /* Closed work (updates only, no code): remove the comment marks below and edit.
+     Leave out "page" so it is not clickable. Change "tagline" when you have news.
+  { name: "Project name", status: "active", year: "2027", color: "#64748b",
+    tagline: "Closed work. Demo in progress." },
+  */
   { name: "Wildfire and Flood Prediction", page: "wildfire", status: "active", year: "2027", color: "#ef4444",
     tagline: "Digital twin, research level" },
   { name: "SightRAG", status: "hold", year: "2026", page: "sightrag", color: "#00c896",
