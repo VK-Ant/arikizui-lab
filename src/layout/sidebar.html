@@ -1,0 +1,203 @@
+<!-- ===== SIDEBAR NAVIGATION ===== -->
+<nav class="sb" id="sb">
+  <div class="sb-sec">
+    <div class="sb-t">Ant Intelligence</div>
+    <a class="sb-l on" data-p="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Overview</a>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Edge AI &amp; Studio</div>
+    <a class="sb-l" data-p="arikizu" onclick="go('arikizu');tsub('sub-az')">
+      <span class="d" style="background:var(--az)"></span> Arikizu OS
+    </a>
+    <div class="sb-sub" id="sub-az">
+      <a class="sb-l" onclick="go('arikizu','az-where')">Where It Runs</a>
+      <a class="sb-l" onclick="go('arikizu','az-quick')">Quick Start</a>
+      <a class="sb-l" onclick="go('arikizu','az-onecmd')">One-Command Install</a>
+      <a class="sb-l" onclick="go('arikizu','az-zero')">Zero to Running</a>
+      <a class="sb-l" onclick="go('arikizu','az-arch')">Architecture</a>
+      <a class="sb-l" onclick="go('arikizu','az-multimodal')">Multimodal Vision</a>
+      <a class="sb-l" onclick="go('arikizu','az-agents')">Agents &amp; MCP</a>
+      <a class="sb-l" onclick="go('arikizu','az-custom')">Custom Capabilities</a>
+      <a class="sb-l" onclick="go('arikizu','az-demos')">Demo Views</a>
+      <a class="sb-l" onclick="go('arikizu','az-models')">Default Models</a>
+      <a class="sb-l" onclick="go('arikizu','az-install')">Install Tiers</a>
+      <a class="sb-l" onclick="go('arikizu','az-trouble')">Troubleshooting</a>
+      <a class="sb-l" onclick="go('arikizu','az-pi')">Promote to Pi</a>
+      <a class="sb-l" onclick="go('arikizu','az-vision')">Vision</a>
+    </div>
+    <a class="sb-l" data-p="antstudio" onclick="go('antstudio');tsub('sub-as')">
+      <span class="d" style="background:var(--as)"></span> Ant Studio
+    </a>
+    <div class="sb-sub" id="sub-as">
+      <a class="sb-l" onclick="go('antstudio','as-cli')">CLI Commands</a>
+      <a class="sb-l" onclick="go('antstudio','as-doc')">Document Intelligence</a>
+      <a class="sb-l" onclick="go('antstudio','as-ts')">Forecasting</a>
+      <a class="sb-l" onclick="go('antstudio','as-llm')">LLM Providers</a>
+      <a class="sb-l" onclick="go('antstudio','as-sdk')">Python SDK</a>
+      <a class="sb-l" onclick="go('antstudio','as-track')">Pipeline Tracking</a>
+      <a class="sb-l" onclick="go('antstudio','as-docker')">Docker</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Spatial Intelligence</div>
+    <a class="sb-l" data-p="spatial" onclick="go('spatial')"><span class="d" style="background:#0d9488"></span>Overview</a>
+    <a class="sb-l" data-p="atlas" onclick="go('atlas');tsub('sub-at')">
+      <span class="d" style="background:var(--at)"></span> Atlas
+    </a>
+    <div class="sb-sub" id="sub-at">
+      <a class="sb-l" onclick="go('atlas','at-principles')">Design Principles</a>
+      <a class="sb-l" onclick="go('atlas','at-arch')">Architecture</a>
+      <a class="sb-l" onclick="go('atlas','at-stack')">Tech Stack</a>
+      <a class="sb-l" onclick="go('atlas','at-features')">Seven Geo Tools</a>
+      <a class="sb-l" onclick="go('atlas','at-data')">Open Data Sources</a>
+      <a class="sb-l" onclick="go('atlas','at-voice')">Voice Pipeline</a>
+      <a class="sb-l" onclick="go('atlas','at-limits')">Limitations</a>
+      <a class="sb-l" onclick="go('atlas','at-demo')">Demo Playlist</a>
+    </div>
+    <a class="sb-l" data-p="ahifa3d" onclick="go('ahifa3d');tsub('sub-ah')">
+      <span class="d" style="background:#8b5cf6"></span> AHIFA3D
+    </a>
+    <div class="sb-sub" id="sub-ah">
+      <a class="sb-l" onclick="go('ahifa3d','ah-objective')">Objective</a>
+      <a class="sb-l" onclick="go('ahifa3d','ah-problem')">Problem & Solution</a>
+      <a class="sb-l" onclick="go('ahifa3d','ah-arch')">Architecture</a>
+      <a class="sb-l" onclick="go('ahifa3d','ah-setup')">Setup</a>
+      <a class="sb-l" onclick="go('ahifa3d','ah-future')">Future Work</a>
+    </div>
+    <a class="sb-l" data-p="wildfire" onclick="go('wildfire')"><span class="d" style="background:#ef4444"></span>Wildfire and Flood</a>
+    <a class="sb-l" data-p="materialpbr" onclick="go('materialpbr');tsub('sub-mp')">
+      <span class="d" style="background:#f59e0b"></span> Material PBR
+    </a>
+    <div class="sb-sub" id="sub-mp">
+      <a class="sb-l" onclick="go('materialpbr','mp-features')">Key Features</a>
+      <a class="sb-l" onclick="go('materialpbr','mp-properties')">Material Properties</a>
+      <a class="sb-l" onclick="go('materialpbr','mp-materials')">Supported Materials</a>
+      <a class="sb-l" onclick="go('materialpbr','mp-usage')">Usage</a>
+      <a class="sb-l" onclick="go('materialpbr','mp-future')">Future Work</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Perception &amp; Vision</div>
+    <a class="sb-l" data-p="sightrag" onclick="go('sightrag');tsub('sub-sr')"><span class="d" style="background:var(--sr)"></span> SightRAG</a>
+    <div class="sb-sub" id="sub-sr">
+      <a class="sb-l" onclick="go('sightrag','sr-install')">Installation</a>
+      <a class="sb-l" onclick="go('sightrag','sr-core')">Core API</a>
+      <a class="sb-l" onclick="go('sightrag','sr-ocr')">OCR Search</a>
+      <a class="sb-l" onclick="go('sightrag','sr-multimodal')">Multimodal</a>
+      <a class="sb-l" onclick="go('sightrag','sr-grounding')">Grounding DINO</a>
+      <a class="sb-l" onclick="go('sightrag','sr-reid')">Person Re-ID</a>
+      <a class="sb-l" onclick="go('sightrag','sr-plug')">Custom Models</a>
+      <a class="sb-l" onclick="go('sightrag','sr-backends')">Backends & Storage</a>
+      <a class="sb-l" onclick="go('sightrag','sr-cli')">CLI & REST API</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Audio Intelligence</div>
+    <a class="sb-l" data-p="sonarwise" onclick="go('sonarwise');tsub('sub-sw')"><span class="d" style="background:var(--so)"></span> Sonarwise</a>
+    <div class="sb-sub" id="sub-sw">
+      <a class="sb-l" onclick="go('sonarwise','sw-install')">Installation</a>
+      <a class="sb-l" onclick="go('sonarwise','sw-core')">Core API</a>
+      <a class="sb-l" onclick="go('sonarwise','sw-speaker')">Speaker Intelligence</a>
+      <a class="sb-l" onclick="go('sonarwise','sw-live')">Live Streaming</a>
+      <a class="sb-l" onclick="go('sonarwise','sw-events')">Event Detection</a>
+      <a class="sb-l" onclick="go('sonarwise','sw-plug')">Custom Components</a>
+      <a class="sb-l" onclick="go('sonarwise','sw-cli')">CLI & Export</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Document Intelligence</div>
+    <a class="sb-l" data-p="docqwise" onclick="go('docqwise');tsub('sub-dq')"><span class="d" style="background:var(--dq)"></span> DocQWise</a>
+    <div class="sb-sub" id="sub-dq">
+      <a class="sb-l" onclick="go('docqwise','dq-install')">Installation</a>
+      <a class="sb-l" onclick="go('docqwise','dq-extract')">Extraction Methods</a>
+      <a class="sb-l" onclick="go('docqwise','dq-llm')">LLM Backends</a>
+      <a class="sb-l" onclick="go('docqwise','dq-templates')">Templates & Schemas</a>
+      <a class="sb-l" onclick="go('docqwise','dq-rag')">RAG & GraphRAG</a>
+      <a class="sb-l" onclick="go('docqwise','dq-qa')">Structured Q&A</a>
+      <a class="sb-l" onclick="go('docqwise','dq-api')">Full API Reference</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Forecasting &amp; Signals</div>
+    <a class="sb-l" data-p="wavqwise" onclick="go('wavqwise');tsub('sub-wq')"><span class="d" style="background:var(--wq)"></span> WavqWise</a>
+    <div class="sb-sub" id="sub-wq">
+      <a class="sb-l" onclick="go('wavqwise','wq-models')">37 Models</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-stream')">Real-Time Streaming</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-anomaly')">Anomaly Detection</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-features')">Auto Features</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-eeg')">EEG &amp; Signals</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-trading')">Trading</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-weather')">Weather</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-dam')">Dam Monitoring</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-plugin')">Plugin System</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-output')">Output Formats</a>
+      <a class="sb-l" onclick="go('wavqwise','wq-demos')">Demos &amp; Colab</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Orchestration</div>
+    <a class="sb-l" data-p="adaptive" onclick="go('adaptive');tsub('sub-ai')"><span class="d" style="background:var(--ai)"></span> Adaptive Intelligence</a>
+    <div class="sb-sub" id="sub-ai">
+      <a class="sb-l" onclick="go('adaptive','ai-install')">Installation</a>
+      <a class="sb-l" onclick="go('adaptive','ai-how')">How It Works</a>
+      <a class="sb-l" onclick="go('adaptive','ai-rl')">RL Routing</a>
+      <a class="sb-l" onclick="go('adaptive','ai-context')">Context Engineering</a>
+      <a class="sb-l" onclick="go('adaptive','ai-mcp')">MCP & Tools</a>
+      <a class="sb-l" onclick="go('adaptive','ai-agentic')">Agentic Workflow</a>
+      <a class="sb-l" onclick="go('adaptive','ai-memory')">Memory & Feedback</a>
+      <a class="sb-l" onclick="go('adaptive','ai-harness')">Harness & Loop</a>
+      <a class="sb-l" onclick="go('adaptive','ai-providers')">LLM Providers</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Evaluation</div>
+    <a class="sb-l" data-p="llmevalkit" onclick="go('llmevalkit');tsub('sub-ek')"><span class="d" style="background:var(--ek)"></span> LLMEvalKit</a>
+    <div class="sb-sub" id="sub-ek">
+      <a class="sb-l" onclick="go('llmevalkit','ek-install')">Installation</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-overview')">13 Modules Overview</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-qual')">Quality Metrics</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-comp')">Compliance (HIPAA/GDPR)</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-doceval')">Document Evaluation</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-sec')">Security & Injection</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-hall')">Hallucination (12 Types)</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-det')">AI Content Detection</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-gt')">Ground Truth Testing</a>
+      <a class="sb-l" onclick="go('llmevalkit','ek-pre')">All 28 Presets</a>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-t">Guard &amp; Security</div>
+    <a class="sb-l" data-p="antguard" onclick="go('antguard');tsub('sub-ag')"><span class="d" style="background:var(--ag)"></span> AntGuard</a>
+    <div class="sb-sub" id="sub-ag">
+      <a class="sb-l" onclick="go('antguard','ag-install')">Installation</a>
+      <a class="sb-l" onclick="go('antguard','ag-monitors')">8 Monitoring Layers</a>
+      <a class="sb-l" onclick="go('antguard','ag-api')">Full API & Methods</a>
+      <a class="sb-l" onclick="go('antguard','ag-policy')">Policy Engine & YAML</a>
+      <a class="sb-l" onclick="go('antguard','ag-bridge')">LLMEvalKit Bridge</a>
+      <a class="sb-l" onclick="go('antguard','ag-platform')">Cross-Platform Specs</a>
+    </div>
+  </div>
+  <div class="sb-sec" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+    <div class="sb-t">About</div>
+    <a class="sb-l" data-p="publications" onclick="go('publications');tsub('sub-res')">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Research
+    </a>
+    <div class="sb-sub" id="sub-res">
+      <a class="sb-l" data-p="publications" onclick="go('publications')">Publications</a>
+      <a class="sb-l" data-p="ideatopoc" onclick="go('ideatopoc')">Idea to PoC</a>
+    </div>
+    <a class="sb-l" data-p="demos" onclick="go('demos')">
+      <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Demos
+    </a>
+    <a class="sb-l" data-p="projects" onclick="go('projects')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Status
+    </a>
+    <a class="sb-l" data-p="about" onclick="go('about')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      About
+    </a>
+  </div>
+</nav>

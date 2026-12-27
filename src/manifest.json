@@ -1,0 +1,139 @@
+{
+  "name": "Arikizui Lab",
+  "output": "index.html",
+  "template": "src/index.template.html",
+  "pages": [
+    {
+      "id": "landing",
+      "group": "core",
+      "title": "Arikizui Lab",
+      "file": "pages/core/landing.html"
+    },
+    {
+      "id": "home",
+      "group": "core",
+      "title": "Ant Intelligence Ecosystem",
+      "file": "pages/core/home.html"
+    },
+    {
+      "id": "quickstart",
+      "group": "core",
+      "title": "Quick Start",
+      "file": "pages/core/quickstart.html"
+    },
+    {
+      "id": "sightrag",
+      "group": "ecosystem",
+      "title": "SightRAG",
+      "file": "pages/ecosystem/sightrag.html"
+    },
+    {
+      "id": "sonarwise",
+      "group": "ecosystem",
+      "title": "Sonarwise",
+      "file": "pages/ecosystem/sonarwise.html"
+    },
+    {
+      "id": "docqwise",
+      "group": "ecosystem",
+      "title": "DocQWise",
+      "file": "pages/ecosystem/docqwise.html"
+    },
+    {
+      "id": "wavqwise",
+      "group": "ecosystem",
+      "title": "WavqWise",
+      "file": "pages/ecosystem/wavqwise.html"
+    },
+    {
+      "id": "adaptive",
+      "group": "ecosystem",
+      "title": "Adaptive Intelligence",
+      "file": "pages/ecosystem/adaptive.html"
+    },
+    {
+      "id": "llmevalkit",
+      "group": "ecosystem",
+      "title": "LLMEvalKit",
+      "file": "pages/ecosystem/llmevalkit.html"
+    },
+    {
+      "id": "antguard",
+      "group": "ecosystem",
+      "title": "AntGuard",
+      "file": "pages/ecosystem/antguard.html"
+    },
+    {
+      "id": "antstudio",
+      "group": "runtime",
+      "title": "Ant Studio",
+      "file": "pages/runtime/antstudio.html"
+    },
+    {
+      "id": "arikizu",
+      "group": "runtime",
+      "title": "Arikizu OS",
+      "file": "pages/runtime/arikizu.html"
+    },
+    {
+      "id": "atlas",
+      "group": "spatial",
+      "title": "Atlas",
+      "file": "pages/spatial/atlas.html"
+    },
+    {
+      "id": "ahifa3d",
+      "group": "spatial",
+      "title": "AHIFA3D",
+      "file": "pages/spatial/ahifa3d.html"
+    },
+    {
+      "id": "wildfire",
+      "group": "spatial",
+      "title": "Wildfire and Flood Prediction",
+      "file": "pages/spatial/wildfire.html"
+    },
+    {
+      "id": "materialpbr",
+      "group": "spatial",
+      "title": "Material PBR",
+      "file": "pages/spatial/materialpbr.html"
+    },
+    {
+      "id": "publications",
+      "group": "research",
+      "title": "Publications",
+      "file": "pages/research/publications.html"
+    },
+    {
+      "id": "ideatopoc",
+      "group": "research",
+      "title": "Idea to PoC",
+      "file": "pages/research/ideatopoc.html"
+    },
+    {
+      "id": "demos",
+      "group": "core",
+      "title": "Demos",
+      "file": "pages/core/demos.html"
+    },
+    {
+      "id": "spatial",
+      "group": "spatial",
+      "title": "Spatial Intelligence",
+      "file": "pages/spatial/spatial.html"
+    },
+    {
+      "id": "projects",
+      "group": "core",
+      "title": "Projects",
+      "file": "pages/core/projects.html"
+    },
+    {
+      "id": "about",
+      "group": "core",
+      "title": "About",
+      "file": "pages/core/about.html"
+    }
+  ]
+}
