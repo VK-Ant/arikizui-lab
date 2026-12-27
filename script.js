@@ -62,7 +62,7 @@ function go(p, sec) {
     });
   }
 
-  if (p === 'home' || p === 'landing' || p === 'spatial') {
+  if (p === 'home' || p === 'landing' || p === 'spatial' || p === 'about') {
     document.body.classList.add('home-active');
   } else {
     document.body.classList.remove('home-active');
